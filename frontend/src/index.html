@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay — Katalog Media</title>
+    <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+    <div id="mobile-menu" class="mobile-menu">
+        <div class="mobile-menu-header">
+            <a href="/index.html" class="brand-logo">Flip<span>Play</span></a>
+            <button id="close-menu-btn" type="button" class="btn-secondary btn-sm">Tutup</button>
+        </div>
+        <ul id="mobile-nav-links" class="mobile-nav-list"></ul>
+        <div id="mobile-nav-auth" class="mobile-nav-auth"></div>
+    </div>
+
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <div class="nav-left">
+                <button id="hamburger-btn" type="button" class="hamburger-btn" aria-label="Buka menu">Menu</button>
+                <a href="/index.html" class="brand-logo">Flip<span>Play</span></a>
+                <nav aria-label="Navigasi utama">
+                    <ul id="nav-links" class="nav-menu"></ul>
+                </nav>
+            </div>
+            <div id="nav-auth" class="nav-auth"></div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <section>
+            <div class="page-toolbar">
+                <div>
+                    <h1 class="page-title">Katalog FlipPlay</h1>
+                    <p class="page-subtitle">Daftar film dan anime terhubung langsung ke REST API Laravel.</p>
+                </div>
+                <form id="search-form" class="search-form">
+                    <input id="search-input" type="text" placeholder="Cari judul media...">
+                    <button type="submit" class="btn-primary btn-sm">Cari</button>
+                    <button type="button" id="reset-search-btn" class="btn-secondary btn-sm">Reset</button>
+                </form>
+            </div>
+
+            <div class="section-header">
+                <h2 class="section-title">Semua Media</h2>
+                <span id="catalog-count" class="meta-count">0 media</span>
+            </div>
+
+            <div id="catalog-status" class="status-box" aria-live="polite"></div>
+            <div id="media-grid" class="media-grid"></div>
+        </section>
+
+        <section id="collection-section" class="section-block is-hidden">
+            <div class="section-header">
+                <h2 class="section-title">Daftar Saya</h2>
+                <span id="collection-count" class="meta-count">0 media</span>
+            </div>
+            <div id="collection-status" class="status-box" aria-live="polite"></div>
+            <div id="collection-grid" class="media-grid"></div>
+        </section>
+    </main>
+
+    <script type="module" src="./pages/home.js"></script>
+</body>
+</html>

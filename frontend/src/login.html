@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk — FlipPlay</title>
+    <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="/index.html" class="brand-logo">Flip<span>Play</span></a>
+            <a href="/index.html" class="btn-secondary btn-sm">Kembali ke Katalog</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="panel auth-shell">
+            <h1 class="page-title">Masuk ke FlipPlay</h1>
+            <p class="page-subtitle">Gunakan akun user atau creator untuk mengakses fitur terproteksi.</p>
+
+            <div id="login-status" class="status-box" style="margin-top: 16px;" aria-live="polite"></div>
+
+            <form id="login-form" novalidate style="margin-top: 18px;">
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="alice@flipplay.test">
+                    <p id="error-email" class="field-error" aria-live="polite"></p>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" placeholder="Masukkan password">
+                    <p id="error-password" class="field-error" aria-live="polite"></p>
+                </div>
+
+                <button id="login-submit" type="submit" class="btn-primary btn-full">Masuk</button>
+            </form>
+
+            <p class="auth-footer">
+                Belum punya akun? <a href="/register.html">Daftar di sini</a>
+            </p>
+        </section>
+    </main>
+
+    <script type="module" src="./pages/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+ "info": {"name": "FlipPlay API - Demo Modul 6", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+ "variable": [
+  {"key": "base_url", "value": "http://127.0.0.1:8000/api"},
+  {"key": "user_token", "value": ""},
+  {"key": "creator_token", "value": ""},
+  {"key": "user_id", "value": ""},
+  {"key": "media_id", "value": ""}
+ ],
+ "event": [{"listen": "prerequest", "script": {"exec": ["pm.request.headers.upsert({key: 'Accept', value: 'application/json'});"]}}],
+ "item": [
+  {"name": "1. Auth", "item": [
+   {"name": "Register (201)",
+    "request": {"method": "POST", "url": "{{base_url}}/auth/register", "body": {"mode": "raw", "raw": "{\"name\": \"User Demo\", \"email\": \"demo{{$timestamp}}@flipplay.test\", \"password\": \"password123\"}", "options": {"raw": {"language": "json"}}}},
+    "event": [{"listen": "test", "script": {"exec": ["pm.test('201', () => pm.response.to.have.status(201));"]}}]},
+   {"name": "Login User (200)",
+    "request": {"method": "POST", "url": "{{base_url}}/auth/login", "body": {"mode": "raw", "raw": "{\"email\": \"alice@flipplay.test\", \"password\": \"password\"}", "options": {"raw": {"language": "json"}}}},
+    "event": [{"listen": "test", "script": {"exec": ["pm.test('200', () => pm.response.to.have.status(200));", "pm.collectionVariables.set('user_token', pm.response.json().token);"]}}]},
+   {"name": "Profil User (200)",
+    "request": {"method": "GET", "url": "{{base_url}}/auth/me", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{user_token}}"}]}},
+    "event": [{"listen": "test", "script": {"exec": ["pm.test('200', () => pm.response.to.have.status(200));"]}}]},
+   {"name": "Logout User (200)",
+    "request": {"method": "POST", "url": "{{base_url}}/auth/logout", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{user_token}}"}]}},
+    "event": [{"listen": "test", "script": {"exec": ["pm.test('200', () => pm.response.to.have.status(200));"]}}]},
+   {"name": "Token Lama Ditolak (401)",
+    "request": {"method": "GET", "url": "{{base_url}}/auth/me", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{user_token}}"}]}},
+    "event": [{"listen": "test", "script": {"exec": ["pm.test('401', () => pm.response.to.have.status(401));"]}}]},
+   {"name": "Login Creator (200)",
+    "request": {"method": "POST", "url": "{{base_url}}/auth/login", "body": {"mode": "raw", "raw": "{\"email\": \"creator@flipplay.test\", \"password\": \"password\"}", "options": {"raw": {"language": "json"}}}},
+    "event": [{"listen": "test", "script": {"exec": ["pm.test('200', () => pm.response.to.have.status(200));", "pm.collectionVariables.set('creator_token', pm.response.json().token);"]}}]},
+   {"name": "Logout Creator (200)",
+    "request": {"method": "POST", "url": "{{base_url}}/auth/logout", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{creator_token}}"}]}},
+    "event": [{"listen": "test", "script": {"exec": ["pm.test('200', () => pm.response.to.have.status(200));"]}}]}
+  ]},
+  {"name": "2. Role dan Akses", "item": [
+   {"name": "Login User (200)",
+    "request": {"method": "POST", "url": "{{base_url}}/auth/login", "body": {"mode": "raw", "raw": "{\"email\": \"alice@flipplay.test\", \"password\": \"password\"}", "options": {"raw": {"language": "json"}}}},
+    "event": [{"listen": "test", "script": {"exec": ["pm.test('200', () => pm.response.to.have.status(200));", "pm.collectionVariables.set('user_token', pm.response.json().token);", "pm.collectionVariables.set('user_id', pm.response.json().user.id);"]}}]},
+   {"name": "Login Creator (200)",
+    "request": {"method": "POST", "url": "{{base_url}}/auth/login", "body": {"mode": "raw", "raw": "{\"email\": \"creator@flipplay.test\", \"password\": \"password\"}", "options": {"raw": {"language": "json"}}}},
+    "event": [{"listen": "test", "script": {"exec": ["pm.test('200', () => pm.response.to.have.status(200));", "pm.collectionVariables.set('creator_token', pm.response.json().token);"]}}]},
+   {"name": "User ke Creator Studio (403)",
+    "request": {"method": "GET", "url": "{{base_url}}/creator/media", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{user_token}}"}]}},
+    "event": [{"listen": "test", "script": {"exec": ["pm.test('403', () => pm.response.to.have.status(403));"]}}]},
+   {"name": "Creator ke Creator Studio (200)",
+    "request": {"method": "GET", "url": "{{base_url}}/creator/media", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{creator_token}}"}]}},
+    "event": [{"listen": "test", "script": {"exec": ["pm.test('200', () => pm.response.to.have.status(200));"]}}]}
+  ]},
+  {"name": "3. Konten dan Daftar Saya", "item": [
+   {"name": "Creator Tambah Konten (201)",
+    "request": {"method": "POST", "url": "{{base_url}}/creator/media", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{creator_token}}"}]}, "body": {"mode": "raw", "raw": "{\"title\": \"Demo {{$timestamp}}\", \"type\": \"movie\", \"genre\": \"Sci-Fi\", \"rating\": 8.8, \"release_year\": 2010, \"duration_minutes\": 148, \"director\": \"Christopher Nolan\"}", "options": {"raw": {"language": "json"}}}},
+    "event": [{"listen": "test", "script": {"exec": ["pm.test('201', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('media_id', pm.response.json().data.id);"]}}]},
+   {"name": "Katalog Publik (200)",
+    "request": {"method": "GET", "url": "{{base_url}}/media"},
+    "event": [{"listen": "test", "script": {"exec": ["pm.test('200', () => pm.response.to.have.status(200));"]}}]},
+   {"name": "Creator Ubah Konten (200)",
+    "request": {"method": "PATCH", "url": "{{base_url}}/creator/media/{{media_id}}", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{creator_token}}"}]}, "body": {"mode": "raw", "raw": "{\"rating\": 9.1}", "options": {"raw": {"language": "json"}}}},
+    "event": [{"listen": "test", "script": {"exec": ["pm.test('200', () => pm.response.to.have.status(200));"]}}]},
+   {"name": "User Tambah ke Daftar Saya (201)",
+    "request": {"method": "POST", "url": "{{base_url}}/users/{{user_id}}/collection", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{user_token}}"}]}, "body": {"mode": "raw", "raw": "{\"media_id\": {{media_id}}}", "options": {"raw": {"language": "json"}}}},
+    "event": [{"listen": "test", "script": {"exec": ["pm.test('201', () => pm.response.to.have.status(201));"]}}]},
+   {"name": "User Keluarkan dari Daftar Saya (200)",
+    "request": {"method": "DELETE", "url": "{{base_url}}/users/{{user_id}}/collection/{{media_id}}", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{user_token}}"}]}},
+    "event": [{"listen": "test", "script": {"exec": ["pm.test('200', () => pm.response.to.have.status(200));"]}}]},
+   {"name": "Creator Hapus Konten (200)",
+    "request": {"method": "DELETE", "url": "{{base_url}}/creator/media/{{media_id}}", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{creator_token}}"}]}},
+    "event": [{"listen": "test", "script": {"exec": ["pm.test('200', () => pm.response.to.have.status(200));"]}}]}
+  ]}
+ ]
+}
