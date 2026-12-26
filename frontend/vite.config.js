@@ -1,9 +1,11 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import tailwindcss from '@tailwindcss/vite'; 
 
 export default defineConfig({
     root: resolve(__dirname, 'src'),
     envDir: __dirname,
+    plugins: [tailwindcss()], 
     build: {
         outDir: resolve(__dirname, 'dist'),
         emptyOutDir: true,
