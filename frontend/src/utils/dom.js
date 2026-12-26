@@ -76,12 +76,14 @@ export function renderNavbar(user, activePage = 'home') {
     const authContainer = document.querySelector('#nav-auth');
     const mobileAuthContainer = document.querySelector('#mobile-nav-auth');
 
-    const navItems = [
-        { key: 'home', label: 'Beranda', href: '/index.html' },
-    ];
+    const navItems = [{ key: 'home', label: 'Beranda', href: '/index.html' }];
 
     if (user) {
-        navItems.push({ key: 'collection', label: 'Daftar Saya', href: '/index.html#collection-section' });
+        navItems.push({
+            key: 'collection',
+            label: 'Daftar Saya',
+            href: '/index.html#collection-section',
+        });
     }
 
     if (user?.role === 'creator') {

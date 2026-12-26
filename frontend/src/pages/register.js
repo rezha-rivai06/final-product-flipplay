@@ -42,7 +42,11 @@ registerForm.addEventListener('submit', async (event) => {
         }
 
         event.target.reset();
-        setStatus(registerStatus, 'Registrasi berhasil sebagai user. Mengalihkan ke halaman login...', 'success');
+        setStatus(
+            registerStatus,
+            'Registrasi berhasil sebagai user. Mengalihkan ke halaman login...',
+            'success',
+        );
         setTimeout(() => {
             window.location.href = '/login.html';
         }, 900);

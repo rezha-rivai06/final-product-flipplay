@@ -235,7 +235,11 @@ async function handleMediaSubmit(event) {
         }
 
         if (result.status === 403) {
-            setStatus(studioFormStatus, 'Akses ditolak: hanya role creator yang diizinkan.', 'error');
+            setStatus(
+                studioFormStatus,
+                'Akses ditolak: hanya role creator yang diizinkan.',
+                'error',
+            );
             return;
         }
 
@@ -282,7 +286,11 @@ async function deleteStudioMedia(mediaId, buttonEl) {
         }
 
         if (result.status === 403) {
-            setStatus(studioListStatus, 'Akses ditolak: Anda tidak berhak menghapus konten ini.', 'error');
+            setStatus(
+                studioListStatus,
+                'Akses ditolak: Anda tidak berhak menghapus konten ini.',
+                'error',
+            );
             return;
         }
 

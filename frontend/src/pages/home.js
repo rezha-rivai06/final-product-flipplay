@@ -32,10 +32,12 @@ function formatMediaSpecs(media) {
 
 function createMediaCard(media, mode = 'catalog') {
     const card = document.createElement('article');
-    card.className = 'bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col border border-transparent hover:border-[#E23636] transition-all shadow-lg';
+    card.className =
+        'bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col border border-transparent hover:border-[#E23636] transition-all shadow-lg';
 
     const coverWrap = document.createElement('div');
-    coverWrap.className = 'aspect-[2/3] w-full bg-slate-900 flex items-center justify-center overflow-hidden';
+    coverWrap.className =
+        'aspect-[2/3] w-full bg-slate-900 flex items-center justify-center overflow-hidden';
 
     if (media.file_url) {
         const img = document.createElement('img');
@@ -127,22 +129,33 @@ function fill(selector, items) {
 }
 
 function genresOf(item) {
-    return (item.genre ?? '').split(',').map((genre) => genre.trim()).filter(Boolean);
+    return (item.genre ?? '')
+        .split(',')
+        .map((genre) => genre.trim())
+        .filter(Boolean);
 }
 
 function renderCatalog() {
     const genres = ['Semua', ...new Set(catalog.flatMap(genresOf))];
     if (!genres.includes(activeGenre)) activeGenre = 'Semua';
-    document.querySelector('#genre-pills').replaceChildren(...genres.map((genre) => {
-        const pill = document.createElement('button');
-        pill.type = 'button';
-        pill.textContent = genre;
-        pill.className = genre === activeGenre ? 'btn-primary shrink-0' : 'btn-secondary shrink-0';
-        pill.addEventListener('click', () => { activeGenre = genre; renderCatalog(); });
-        return pill;
-    }));
+    document.querySelector('#genre-pills').replaceChildren(
+        ...genres.map((genre) => {
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.textContent = genre;
+            pill.className =
+                genre === activeGenre ? 'btn-primary shrink-0' : 'btn-secondary shrink-0';
+            pill.addEventListener('click', () => {
+                activeGenre = genre;
+                renderCatalog();
+            });
+            return pill;
+        }),
+    );
 
-    const items = catalog.filter((item) => activeGenre === 'Semua' || genresOf(item).includes(activeGenre));
+    const items = catalog.filter(
+        (item) => activeGenre === 'Semua' || genresOf(item).includes(activeGenre),
+    );
     catalogCount.textContent = `${items.length} media`;
     setStatus(catalogStatus, items.length ? '' : 'Tidak ada film yang ditemukan.');
     fill('#media-grid', items);
@@ -158,7 +171,9 @@ function renderHighlights() {
     document.querySelector('#hero-title').textContent = top.title;
     document.querySelector('#hero-rating').textContent = `★ Rating ${top.rating}`;
     document.querySelector('#hero-director').textContent = top.director || top.studio || top.genre;
-    if (top.file_url) document.querySelector('#hero-bg').style.backgroundImage = `url("${encodeURI(top.file_url)}")`;
+    if (top.file_url)
+        document.querySelector('#hero-bg').style.backgroundImage =
+            `url("${encodeURI(top.file_url)}")`;
 }
 
 async function fetchCatalog(keyword = '') {
@@ -247,7 +262,11 @@ async function addToCollection(mediaId, buttonEl) {
         }
 
         if (!result.ok) {
-            setStatus(catalogStatus, result.data?.message || 'Gagal menambahkan ke daftar.', 'error');
+            setStatus(
+                catalogStatus,
+                result.data?.message || 'Gagal menambahkan ke daftar.',
+                'error',
+            );
             return;
         }
 
@@ -277,7 +296,11 @@ async function removeFromCollection(mediaId, buttonEl) {
         }
 
         if (!result.ok) {
-            setStatus(collectionStatus, result.data?.message || 'Gagal menghapus dari koleksi.', 'error');
+            setStatus(
+                collectionStatus,
+                result.data?.message || 'Gagal menghapus dari koleksi.',
+                'error',
+            );
             return;
         }
 
@@ -302,7 +325,9 @@ function bindUi() {
     const toggle = (open) => drawer.classList.toggle('-translate-x-full', !open);
     document.querySelector('#hamburger-btn').addEventListener('click', () => toggle(true));
     document.querySelector('#close-menu-btn').addEventListener('click', () => toggle(false));
-    drawer.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => toggle(false)));
+    drawer
+        .querySelectorAll('a')
+        .forEach((link) => link.addEventListener('click', () => toggle(false)));
 
     const indicator = document.querySelector('#nav-indicator');
     const links = document.querySelectorAll('.desktop-nav-link');
@@ -314,8 +339,12 @@ function bindUi() {
     if (links[0]) move(links[0]);
 
     const goTo = (id) => document.querySelector(id).scrollIntoView();
-    document.querySelector('.btn-watch-now').addEventListener('click', () => goTo('#movies-section'));
-    document.querySelector('.btn-trailer').addEventListener('click', () => goTo('#originals-section'));
+    document
+        .querySelector('.btn-watch-now')
+        .addEventListener('click', () => goTo('#movies-section'));
+    document
+        .querySelector('.btn-trailer')
+        .addEventListener('click', () => goTo('#originals-section'));
 }
 
 function addCreatorLink() {

@@ -24,10 +24,10 @@ async function renderPosterWall() {
     try {
         const result = await apiRequest('/media');
         const posters = (result.data?.data ?? []).filter((media) => media.file_url);
-        document.querySelector('#poster-wall').replaceChildren(...posters.slice(0, POSTER_LIMIT).map(createPoster));
-    } catch {
-    
-    }
+        document
+            .querySelector('#poster-wall')
+            .replaceChildren(...posters.slice(0, POSTER_LIMIT).map(createPoster));
+    } catch {}
 }
 
 bindPasswordToggle();

@@ -1,34 +1,51 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
-  
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  overflow-x: clip;
+    overflow-x: clip;
 }
 
 section[id] {
-  scroll-margin-top: 5.5rem;
+    scroll-margin-top: 5.5rem;
 }
 
 @utility scrollbar-hide {
-  &::-webkit-scrollbar {
-    display: none;
-  }
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
-.status-box { @apply text-center text-gray-400 py-6; }
-.status-box:empty { display: none; }
-.status-box.is-error { @apply text-red-400; }
-.btn-primary, .btn-secondary, .btn-danger { @apply px-4 py-2 rounded-lg text-sm font-semibold border cursor-pointer transition-colors disabled:opacity-50; }
-.btn-primary { @apply bg-[#E23636] border-[#E23636] text-white hover:bg-[#c42525]; }
-.btn-secondary { @apply bg-slate-800 border-slate-700 text-white hover:border-[#45A29E]; }
-.btn-danger { @apply bg-red-950/40 border-red-900 text-red-400; }
-.user-identity { @apply text-sm text-gray-300 whitespace-nowrap; }
+.status-box {
+    @apply text-center text-gray-400 py-6;
+}
+.status-box:empty {
+    display: none;
+}
+.status-box.is-error {
+    @apply text-red-400;
+}
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+    @apply px-4 py-2 rounded-lg text-sm font-semibold border cursor-pointer transition-colors disabled:opacity-50;
+}
+.btn-primary {
+    @apply bg-[#E23636] border-[#E23636] text-white hover:bg-[#c42525];
+}
+.btn-secondary {
+    @apply bg-slate-800 border-slate-700 text-white hover:border-[#45A29E];
+}
+.btn-danger {
+    @apply bg-red-950/40 border-red-900 text-red-400;
+}
+.user-identity {
+    @apply text-sm text-gray-300 whitespace-nowrap;
+}

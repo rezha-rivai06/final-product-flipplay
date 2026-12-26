@@ -2,12 +2,7 @@ import { API_BASE_URL } from '../config/env.js';
 import { clearSession, getToken, redirectToLogin } from './storage.js';
 
 export async function apiRequest(path, options = {}) {
-    const {
-        method = 'GET',
-        body = null,
-        auth = false,
-        handleUnauthorized = true,
-    } = options;
+    const { method = 'GET', body = null, auth = false, handleUnauthorized = true } = options;
 
     const headers = {
         Accept: 'application/json',

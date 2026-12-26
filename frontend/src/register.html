@@ -1,32 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buat akun — FlipPlay</title>
-    <link rel="stylesheet" href="./styles/auth.css">
-</head>
-<body>
-    <main class="auth-card">
-        <section class="auth-form">
-            <a href="/index.html" class="brand">Flip<span>Play</span></a>
-            <div class="auth-body">
-                <h1>Buat akun</h1>
-                <p class="subtitle">Simpan tontonan favoritmu.</p>
-                <div id="register-status" class="status-box" aria-live="polite"></div>
-                <form id="register-form" novalidate>
-                    <div class="field"><label for="name">Nama</label><div class="control"><input id="name" name="name" type="text" placeholder="Nama lengkap" autocomplete="name"></div><p id="error-name" class="field-error" aria-live="polite"></p></div><div class="field"><label for="email">Email</label><div class="control"><input id="email" name="email" type="email" placeholder="nama@email.com" autocomplete="email"></div><p id="error-email" class="field-error" aria-live="polite"></p></div><div class="field"><label for="password">Password</label><div class="control"><input id="password" name="password" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password"><button type="button" class="peek" data-peek="password">Lihat</button></div><p id="error-password" class="field-error" aria-live="polite"></p></div>
-                    <button id="register-submit" type="submit" class="submit">Daftar</button>
-                </form>
-            </div>
-            <p class="foot">Sudah punya akun? <a href="/login.html">Masuk</a></p>
-        </section>
-        <aside class="auth-visual">
-            <div id="poster-wall" class="poster-wall" aria-hidden="true"></div>
-            <p class="caption">Film dan anime favoritmu, tersimpan dalam satu daftar.</p>
-        </aside>
-    </main>
-    <script type="module" src="./pages/register.js"></script>
-    <script type="module" src="./pages/auth-visual.js"></script>
-</body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Buat akun — FlipPlay</title>
+        <link rel="stylesheet" href="./styles/auth.css" />
+    </head>
+    <body>
+        <main class="auth-card">
+            <section class="auth-form">
+                <a href="/index.html" class="brand">Flip<span>Play</span></a>
+                <div class="auth-body">
+                    <h1>Buat akun</h1>
+                    <p class="subtitle">Simpan tontonan favoritmu.</p>
+                    <div id="register-status" class="status-box" aria-live="polite"></div>
+                    <form id="register-form" novalidate>
+                        <div class="field">
+                            <label for="name">Nama</label>
+                            <div class="control">
+                                <input
+                                    id="name"
+                                    name="name"
+                                    type="text"
+                                    placeholder="Nama lengkap"
+                                    autocomplete="name"
+                                />
+                            </div>
+                            <p id="error-name" class="field-error" aria-live="polite"></p>
+                        </div>
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <div class="control">
+                                <input
+                                    id="email"
+                                    name="email"
+                                    type="email"
+                                    placeholder="nama@email.com"
+                                    autocomplete="email"
+                                />
+                            </div>
+                            <p id="error-email" class="field-error" aria-live="polite"></p>
+                        </div>
+                        <div class="field">
+                            <label for="password">Password</label>
+                            <div class="control">
+                                <input
+                                    id="password"
+                                    name="password"
+                                    type="password"
+                                    placeholder="Minimal 6 karakter"
+                                    autocomplete="new-password"
+                                /><button type="button" class="peek" data-peek="password">
+                                    Lihat
+                                </button>
+                            </div>
+                            <p id="error-password" class="field-error" aria-live="polite"></p>
+                        </div>
+                        <button id="register-submit" type="submit" class="submit">Daftar</button>
+                    </form>
+                </div>
+                <p class="foot">Sudah punya akun? <a href="/login.html">Masuk</a></p>
+            </section>
+            <aside class="auth-visual">
+                <div id="poster-wall" class="poster-wall" aria-hidden="true"></div>
+                <p class="caption">Film dan anime favoritmu, tersimpan dalam satu daftar.</p>
+            </aside>
+        </main>
+        <script type="module" src="./pages/register.js"></script>
+        <script type="module" src="./pages/auth-visual.js"></script>
+    </body>
 </html>

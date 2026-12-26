@@ -7,7 +7,6 @@ const loginStatus = document.querySelector('#login-status');
 const submitBtn = document.querySelector('#login-submit');
 const FIELDS = ['email', 'password'];
 
-
 const flash = sessionStorage.getItem('flash');
 sessionStorage.removeItem('flash');
 
