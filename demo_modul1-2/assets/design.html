@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlipPlay - Ultra-HD Cinematic Streaming</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#C5C6C7",
+            "on-error": "#690005",
+            "surface-bright": "#2c3847",
+            "primary-container": "#E23636",
+            "on-secondary-fixed": "#0b1d1c",
+            "error-container": "#93000a",
+            "surface-container": "#1F2833",
+            "on-secondary-container": "#0B0C10",
+            "secondary": "#45A29E",
+            "on-secondary": "#0B0C10",
+            "on-error-container": "#ffdad6",
+            "secondary-container": "#45A29E",
+            "primary-fixed-dim": "#ffb4a3",
+            "on-primary": "#ffffff",
+            "secondary-fixed": "#66FCF1",
+            "on-secondary-fixed-variant": "#1F2833",
+            "on-surface-variant": "#9FA6B2",
+            "error": "#ffb4ab",
+            "secondary-fixed-dim": "#45A29E",
+            "primary": "#E23636",
+            "inverse-on-surface": "#0B0C10",
+            "on-surface": "#FFFFFF",
+            "on-tertiary-fixed": "#0B0C10",
+            "on-tertiary-fixed-variant": "#1F2833",
+            "tertiary-fixed-dim": "#45A29E",
+            "primary-fixed": "#ffdad2",
+            "surface-tint": "#E23636",
+            "tertiary-fixed": "#66FCF1",
+            "surface": "#1F2833",
+            "surface-container-low": "#161D26",
+            "surface-container-highest": "#283442",
+            "surface-container-lowest": "#0B0C10",
+            "outline-variant": "#2F3D4D",
+            "surface-dim": "#0B0C10",
+            "background": "#0B0C10",
+            "on-background": "#C5C6C7",
+            "on-primary-container": "#ffffff",
+            "inverse-primary": "#E23636",
+            "on-tertiary": "#0B0C10",
+            "tertiary": "#45A29E",
+            "on-tertiary-container": "#ffffff",
+            "on-primary-fixed": "#3d0600",
+            "outline": "#45A29E",
+            "surface-container-high": "#242F3C",
+            "tertiary-container": "#45A29E",
+            "on-primary-fixed-variant": "#8b1a00",
+            "surface-variant": "#1F2833"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin-desktop": "4rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "gutter-desktop": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Space Grotesk"],
+            "label-lg": ["Space Grotesk"],
+            "label-sm": ["Space Grotesk"],
+            "display-xl": ["Space Grotesk"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Space Grotesk"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "label-md": ["Space Grotesk"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+            "display-xl": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-md": ["15px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-block;
+      text-transform: none;
+      letter-spacing: normal;
+      word-wrap: normal;
+      white-space: nowrap;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    /* Neon glow micro-utilities - Crimson Web Edition */
+    .glow-primary-box {
+      box-shadow: 0 0 24px 0 rgba(226, 54, 54, 0.45), 0 8px 16px -4px rgba(226, 54, 54, 0.3);
+    }
+    .glow-cyan-box {
+      box-shadow: 0 0 20px 0 rgba(69, 162, 158, 0.35);
+    }
+    .glass-frosted {
+      background: rgba(31, 40, 51, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+  </style>
+</head>
+<body class="bg-background text-[#C5C6C7] antialiased overflow-x-hidden selection:bg-primary-container selection:text-white">
+<!-- TOP NAVBAR -->
+<header class="fixed top-0 left-0 right-0 z-50 w-full bg-[#1F2833]/80 dark:bg-[#1F2833]/80 backdrop-blur-xl border-b border-[#45A29E]/20 shadow-2xl shadow-[#0B0C10]/80">
+<div class="flex justify-between items-center w-full max-w-[1728px] mx-auto px-8 md:px-16 h-20">
+<!-- Left: Logo & Links -->
+<div class="flex items-center gap-10">
+<!-- Logo -->
+<a class="text-headline-md font-headline-md font-bold tracking-tight text-white flex items-center gap-2 group" href="#">
+<div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#E23636] to-[#b01e1e] flex items-center justify-center glow-primary-box transition-transform group-hover:scale-105 duration-200">
+<span class="material-symbols-outlined text-white text-xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<span class="tracking-tighter text-white">Flip<span class="text-[#E23636]">Play</span></span>
+</a>
+<!-- Desktop Navigation Items -->
+<nav class="hidden md:flex items-center gap-7">
+<a class="text-white font-semibold border-b-2 border-[#E23636] pb-1 text-label-lg font-label-lg transition-colors" href="#">Home</a>
+<a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#E23636] text-label-lg font-label-lg" href="#">Originals</a>
+<a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#E23636] text-label-lg font-label-lg" href="#">Movies</a>
+<a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#E23636] text-label-lg font-label-lg" href="#">Series</a>
+<a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#E23636] text-label-lg font-label-lg" href="#">New &amp; Popular</a>
+<a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#E23636] text-label-lg font-label-lg" href="#">My List</a>
+</nav>
+</div>
+<!-- Right: Search, Notifications, Avatar -->
+<div class="flex items-center gap-5">
+<!-- Quick Search Bar with ⌘K Badge -->
+<div class="relative hidden sm:flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-[#45A29E] text-lg pointer-events-none">search</span>
+<input class="bg-[#161D26] border border-[#45A29E]/30 text-white text-body-sm font-body-sm pl-10 pr-12 py-2 rounded-full w-64 lg:w-80 focus:outline-none focus:border-[#45A29E] focus:ring-1 focus:ring-[#45A29E]/50 placeholder:text-[#C5C6C7]/60 transition-all duration-200" placeholder="Search films, actors, directors..." type="text"/>
+<kbd class="absolute right-3 px-1.5 py-0.5 text-label-sm font-label-sm rounded bg-[#242F3C] text-[#C5C6C7] border border-[#45A29E]/30 pointer-events-none">⌘K</kbd>
+</div>
+<!-- Trailing Icon Action: Notification -->
+<button aria-label="Notifications" class="relative w-10 h-10 rounded-full flex items-center justify-center text-[#C5C6C7] hover:text-white bg-[#161D26] hover:bg-[#242F3C] transition-colors">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#E23636] shadow-[0_0_8px_#E23636]"></span>
+</button>
+<!-- VIP Profile Badge -->
+<div class="flex items-center gap-3 pl-2 border-l border-[#45A29E]/20">
+<div class="relative cursor-pointer group">
+<div class="w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-[#E23636] via-[#45A29E] to-[#66FCF1] shadow-[0_0_12px_rgba(226,54,54,0.45)] transition-transform group-hover:scale-105 duration-200">
+<img alt="User VIP Avatar" class="w-full h-full rounded-full object-cover" data-alt="A cinematic close-up portrait of a VIP subscriber with subtle holographic cyber glasses reflecting amber and neon blue projector light in a luxurious dark cinema lounge aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3-i2kRzFaSKHRcX_j3WyyKUC4Lmn3a0g_EPEeDRx5iQt-kONVfExq5eDLmmQyLPXtSAhN6rIN5aZGTBelnG5gji0hMqnDjkfW6UcvS7GmqdqYiskfS5sIV0TX2e8uK7d6xp7O1EXoSp90yb6WOMBEKprz6jwmkp57FLOaV9t154Y-saXPx92-dYZODvLnBp470ubbyVY8wGKipokjyJwnmDz1jFjgAM_yfx2Yi2oKQzAKdtQS9z4A"/>
+</div>
+<span class="absolute -bottom-1 -right-1 px-1 py-0.2 rounded bg-[#E23636] text-white font-bold text-[9px] uppercase tracking-wider leading-none shadow-sm">VIP</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- MAIN CANVAS -->
+<main class="w-full relative pt-20">
+<!-- HERO SPOTLIGHT SECTION -->
+<section class="relative w-full min-h-[942px] flex items-center overflow-hidden">
+<!-- Full-bleed backdrop Image -->
+<div class="absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105 filter brightness-95" data-alt="A sprawling ultra-detailed panoramic neon cyberpunk cityscape of Neo Kyoto at midnight under heavy rain with glowing amber holographic towers, deep obsidian shadows, and vivid cyan light ribbons cutting through cinematic atmospheric mist." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC20hWXzlHnkF5GbsUqXzj3Q7HD3mvPfWQ1iQmjHQ0GIb287yfk7c_y2Usm3Ng4PV5EsjzGmYlgX0uNmYM1et12gk-XYNV3JIQM8ePSKtLbRdnJ8NoBrUGoZ-BmSERoNBDFFFUm22t5GJxkkoVPBnLIssvgGJI2WxTrqFQSuoUTMtw5Mo1AGYHifQsR_SkOoU1OUB6Qa_mxzBFKkEb478svG28yYcprtYbp0fezmeQVgnPgcUBnkDKC')"></div>
+<!-- Multi-gradient Scrim Overlays for Depth and Readability -->
+<div class="absolute inset-0 bg-gradient-to-t from-[#0B0C10] via-[#0B0C10]/75 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-[#0B0C10] via-[#0B0C10]/85 to-transparent w-full md:w-3/4"></div>
+<div class="absolute inset-0 bg-radial from-transparent via-transparent to-[#0B0C10]/95"></div>
+<!-- Hero Content Container -->
+<div class="relative z-10 w-full max-w-[1728px] mx-auto px-8 md:px-16 py-12 flex flex-col justify-end min-h-[870px]">
+<div class="max-w-3xl space-y-6">
+<!-- Meta Badges Cluster -->
+<div class="flex flex-wrap items-center gap-3">
+<span class="px-3 py-1 rounded-full text-label-sm font-label-sm bg-[#E23636]/20 text-[#E23636] border border-[#E23636]/50 uppercase tracking-widest flex items-center gap-1.5 shadow-[0_0_12px_rgba(226,54,54,0.35)]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#E23636] animate-pulse"></span>
+              Exclusive Premiere
+            </span>
+<span class="px-2.5 py-1 rounded-md text-label-sm font-label-sm bg-[#161D26]/80 backdrop-blur-md border border-[#45A29E]/30 text-[#45A29E] flex items-center gap-1">
+<span class="material-symbols-outlined text-[#45A29E] text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<strong class="text-white">IMDb 9.2</strong>
+</span>
+<span class="px-2.5 py-1 rounded text-label-sm font-label-sm bg-[#0B0C10]/80 backdrop-blur-md border border-[#45A29E]/50 text-[#45A29E] uppercase tracking-wider">
+              4K Ultra HD
+            </span>
+<span class="px-2.5 py-1 rounded text-label-sm font-label-sm bg-[#0B0C10]/80 backdrop-blur-md border border-[#45A29E]/30 text-[#C5C6C7] font-mono">
+              Dolby Vision • Atmos
+            </span>
+<span class="px-2 py-0.5 rounded text-label-sm font-label-sm bg-[#242F3C]/60 text-[#C5C6C7] border border-[#45A29E]/20">
+              18+
+            </span>
+</div>
+<!-- Hero Headline -->
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-[#45A29E] font-label-lg tracking-widest text-xs uppercase">
+<span>FlipPlay Original Film</span>
+<span>•</span>
+<span>Directed by Kenji Vance</span>
+</div>
+<h1 class="text-display-lg md:text-display-xl font-display-xl text-white tracking-tighter uppercase drop-shadow-lg">
+              CHRONO SHIFT: <span class="bg-gradient-to-r from-[#E23636] via-[#ff5c5c] to-[#45A29E] bg-clip-text text-transparent">2099</span>
+</h1>
+</div>
+<!-- Logline -->
+<p class="text-body-lg font-body-lg text-[#C5C6C7] max-w-2xl leading-relaxed">
+            When time fractures across the neon-lit underbelly of Neo-Kyoto, a lone rogue archivist must replay forgotten timelines before reality collapses under temporal surveillance.
+          </p>
+<!-- CTAs & Actions -->
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<!-- Primary Glowing Play CTA -->
+<button class="px-8 py-3.5 rounded-lg bg-gradient-to-r from-[#E23636] to-[#b01e1e] text-white font-headline-sm text-headline-sm font-bold flex items-center gap-3 glow-primary-box hover:scale-105 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+              Watch Now
+            </button>
+<!-- Secondary Frosted Glass Reel CTA -->
+<button class="px-6 py-3.5 rounded-lg bg-[#161D26]/80 hover:bg-[#242F3C]/90 text-white border border-[#45A29E]/40 hover:border-[#45A29E] backdrop-blur-xl font-label-lg text-label-lg flex items-center gap-2.5 transition-all duration-200">
+<span class="material-symbols-outlined text-[#45A29E] text-xl">smart_display</span>
+              Watch Trailer
+            </button>
+<!-- Add to List Icon Action -->
+<button class="w-12 h-12 rounded-lg bg-[#161D26]/70 hover:bg-[#1F2833] text-[#C5C6C7] hover:text-white border border-[#45A29E]/30 flex items-center justify-center transition-colors" title="Add to My List">
+<span class="material-symbols-outlined text-xl">add</span>
+</button>
+<!-- Audio/Visual Telemetry Tag -->
+<div class="hidden lg:flex items-center gap-2 ml-4 px-3 py-1.5 rounded-full bg-[#0B0C10]/70 border border-[#45A29E]/40 text-[#45A29E] text-label-sm font-label-sm">
+<span class="w-2 h-2 rounded-full bg-[#45A29E] animate-ping"></span>
+              Lossless Master Available
+            </div>
+</div>
+</div>
+<!-- Quick Trending Spotlight Thumbnails / Carousel Tracker (Bottom Right) -->
+<div class="hidden xl:flex items-center justify-end gap-4 mt-6">
+<span class="text-label-sm font-label-sm text-[#45A29E] uppercase tracking-wider">Spotlight Selection</span>
+<div class="flex items-center gap-3 p-1.5 rounded-xl bg-[#0B0C10]/80 backdrop-blur-xl border border-[#45A29E]/30">
+<!-- Card 1 (Active) -->
+<div class="relative w-28 h-16 rounded-lg overflow-hidden border-2 border-[#E23636] shadow-[0_0_12px_rgba(226,54,54,0.5)] cursor-pointer group">
+<img alt="Chrono Shift 2099 Mini Preview" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="Cyberpunk woman with synthetic cybernetic visor looking over a rain soaked neon bridge in high contrast vivid neon amber and deep cyan atmospheric lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuA0hMHV8cLhqTyetWDAT67FSCtyLvAGqF0oIwP5_d5msxOQFuYay3tnEfH6USFJxbgeeZGHreL1ePsFCnwZHOVK8NVcYWo0Nw_4TKbvwp1hAoRrp1ZugwFJRbadwaRMkVFxqKl6DUowMSN3nDkBAdQ7L4G2D0kGXJ9c-yFE2cnCjcQtHcs1VU0sDK9XM6nYT4zsdg0SHJLIL_NeQCeTpAkF__aShmgaVDD7krIJ50YR5wqTQpRo_V"/>
+<div class="absolute inset-0 bg-[#E23636]/20"></div>
+<span class="absolute bottom-1 left-1.5 text-[9px] font-bold text-white uppercase tracking-wider font-label-sm">Active</span>
+</div>
+<!-- Card 2 -->
+<div class="relative w-28 h-16 rounded-lg overflow-hidden border border-[#45A29E]/30 hover:border-[#45A29E] cursor-pointer opacity-70 hover:opacity-100 transition-all group">
+<img alt="Solaris Pulse Mini Preview" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="Futuristic astronomical observatory orbiting a ringed crimson gas giant with sleek solar panels and deep interstellar cosmic darkness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8nQBLlOiv-jBodUAx_wEWXylcZKrpr_9EtunOsCc6WIInyQkncsDdzQ4HZmv1pWamufGJ_n9RvaxqH4pyPLIEDZE45-T58JkI7-KUjC7L4hp0UMbHhz1snchxefeOM2RXzI-bUvKQ_jAYD-s_6aHsghGJQOXUvblfA2ZesHqNEr5KjyOAdSYZhUTF0qxf3QXthtPamDCzoMr4cuxi0chRiluPo6vaQcPbchkQAQBus1_Ffjpi0rVg"/>
+<span class="absolute bottom-1 left-1.5 text-[9px] font-bold text-white bg-[#0B0C10]/80 px-1 rounded font-label-sm">Solaris</span>
+</div>
+<!-- Card 3 -->
+<div class="relative w-28 h-16 rounded-lg overflow-hidden border border-[#45A29E]/30 hover:border-[#45A29E] cursor-pointer opacity-70 hover:opacity-100 transition-all group">
+<img alt="Shadow Matrix Mini Preview" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="A shadowy silhouette of a detective in a high-tech trench coat in an alleyway surrounded by rain drops and glowing emerald cyber glyphs." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfENVT-w-2XuzD1NcT_gsHn9uOcV0QXSmaFbSi1pbwK9v4Gx3WmvXeuYB_Lf01Zs7VSTcMYfT_Lt2WD3mzA2QDrNaEymVc-6V6zgkx_vusvRIDmRVjbaDB38RFsx9xGxwiczp4pW2r7hy-gv0IobpEBOSxq1mhFVIwpvfUwDZQ2B9Wco2ibjpgyBgQUqMkZfWTby-v55xRVLbe9gd1rprOmQRqdhRWX_Yv9jvONXY80Y-vPFT-NJI_"/>
+<span class="absolute bottom-1 left-1.5 text-[9px] font-bold text-white bg-[#0B0C10]/80 px-1 rounded font-label-sm">Matrix 0</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CONTENT CATALOG & INTERACTIVE RAILS -->
+<div class="w-full max-w-[1728px] mx-auto px-8 md:px-16 space-y-16 py-12">
+<!-- GENRE FILTER PILLS -->
+<section class="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none">
+<button class="px-5 py-2 rounded-full text-label-md font-label-md bg-[#E23636]/20 text-white border border-[#E23636] shadow-[0_0_12px_rgba(226,54,54,0.3)] flex items-center gap-2 whitespace-nowrap">
+<span class="w-1.5 h-1.5 rounded-full bg-[#45A29E]"></span>
+          All
+        </button>
+<button class="px-5 py-2 rounded-full text-label-md font-label-md bg-[#1F2833] text-[#C5C6C7] hover:text-white border border-[#45A29E]/30 hover:border-[#45A29E]/60 whitespace-nowrap transition-colors">
+          Cyberpunk &amp; Sci-Fi
+        </button>
+<button class="px-5 py-2 rounded-full text-label-md font-label-md bg-[#1F2833] text-[#C5C6C7] hover:text-white border border-[#45A29E]/30 hover:border-[#45A29E]/60 whitespace-nowrap transition-colors">
+          Psychological Thriller
+        </button>
+<button class="px-5 py-2 rounded-full text-label-md font-label-md bg-[#1F2833] text-[#C5C6C7] hover:text-white border border-[#45A29E]/30 hover:border-[#45A29E]/60 whitespace-nowrap transition-colors">
+          Neo-Noir
+        </button>
+<button class="px-5 py-2 rounded-full text-label-md font-label-md bg-[#1F2833] text-[#C5C6C7] hover:text-white border border-[#45A29E]/30 hover:border-[#45A29E]/60 whitespace-nowrap transition-colors">
+          Anime
+        </button>
+<button class="px-5 py-2 rounded-full text-label-md font-label-md bg-[#1F2833] text-[#C5C6C7] hover:text-white border border-[#45A29E]/30 hover:border-[#45A29E]/60 whitespace-nowrap transition-colors">
+          Award Winners
+        </button>
+<button class="px-5 py-2 rounded-full text-label-md font-label-md bg-[#1F2833] text-[#C5C6C7] hover:text-white border border-[#45A29E]/30 hover:border-[#45A29E]/60 whitespace-nowrap transition-colors">
+          Action Blockbusters
+        </button>
+</section>
+<!-- SECTION 1: CONTINUE WATCHING -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-6 bg-gradient-to-b from-[#E23636] to-[#45A29E] rounded-full"></div>
+<h2 class="text-headline-lg font-headline-lg text-white tracking-tight">Continue Watching</h2>
+</div>
+<a class="text-label-md font-label-md text-[#E23636] hover:text-[#ff6b6b] flex items-center gap-1 transition-colors" href="#">
+            Manage List
+            <span class="material-symbols-outlined text-sm">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Continue Card 1 -->
+<div class="group relative rounded-xl overflow-hidden bg-[#1F2833] border border-[#45A29E]/25 hover:border-[#E23636]/70 transition-all duration-300 hover:shadow-2xl hover:shadow-[#0B0C10]">
+<div class="relative aspect-video w-full overflow-hidden">
+<img alt="Echoes of Jakarta Continue Watching" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Atmospheric midnight rain over futuristic high-rise skyline in Jakarta with speeding elevated magnetic trains and neon billboards reflected in asphalt puddles." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7ZO-pXASpS90A6AENBawlr8WYyte9cK8EF-PJ4izFvUZ5CukubHPu_jF0UgGbpUSebMc_30Y-K0viXaIw6XyU46YjcP8OCkR9_2ln3-IsQCMPfdjBH-jqBdg-cAYus1HmNeclHJla3TpTGVqcWzeJODqcKlNUgpz-snd4XT7CUrjrFz11opQbju7eJtuiPrYlohefccFmxtQelH4uS1IfOinDk9wz5NL-74RBu7sa1PmY33Nj7dx3"/>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-[#1F2833] via-transparent to-transparent"></div>
+<!-- Episode Badge -->
+<span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-[#0B0C10]/85 backdrop-blur-md text-label-sm font-label-sm text-[#45A29E] border border-[#45A29E]/40">
+                S1 : E4
+              </span>
+<!-- Replay / Play Hover Trigger -->
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-[#0B0C10]/50 backdrop-blur-xs">
+<div class="w-12 h-12 rounded-full bg-[#E23636] text-white flex items-center justify-center glow-primary-box transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-[#283442] h-1.5 relative">
+<div class="bg-gradient-to-r from-[#E23636] to-[#45A29E] h-full rounded-r" style="width: 68%;"></div>
+</div>
+<!-- Metadata info -->
+<div class="p-4 flex items-center justify-between">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-white">Echoes of Nusantara</h3>
+<p class="text-body-sm font-body-sm text-[#C5C6C7] flex items-center gap-2 mt-0.5">
+<span>Episode 4 • The Sub-Level Relay</span>
+<span class="text-[#45A29E]/40">•</span>
+<span class="text-[#E23636] font-medium">38m left</span>
+</p>
+</div>
+<button class="p-2 rounded-lg bg-[#161D26] hover:bg-[#242F3C] text-[#C5C6C7] hover:text-white transition-colors" title="Episode details">
+<span class="material-symbols-outlined text-lg">info</span>
+</button>
+</div>
+</div>
+<!-- Continue Card 2 -->
+<div class="group relative rounded-xl overflow-hidden bg-[#1F2833] border border-[#45A29E]/25 hover:border-[#E23636]/70 transition-all duration-300 hover:shadow-2xl hover:shadow-[#0B0C10]">
+<div class="relative aspect-video w-full overflow-hidden">
+<img alt="Singularity Zero Continue Watching" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Deep space exploration vessel cockpit with glowing quantum nav displays and a female pilot staring into an event horizon vortex in vivid violet and cyan hues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABV1geyS13iDi2J92ca5XalWF-RUgnLU5sWoAjft6U_TR8OwbaX_JWgL1on5P2_d6FeS6o4QPDAEoRYP0Cfg9pedA6gWMVS05CF_46YfBhCGGxzLAZoLnLIW6k-HcWFUElLFSEIKdd66wjZUee2Ogpvaoqn5tTsCRq0gEV3yUTLODPyGfUeHaWZDV_QJtKLdn08VhqRhe1mnoAm2_41HX1MB4zIZeUvfVXCmxULwpI0mk4iYGMLiMr"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1F2833] via-transparent to-transparent"></div>
+<span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-[#0B0C10]/85 backdrop-blur-md text-label-sm font-label-sm text-[#45A29E] border border-[#45A29E]/40">
+                S2 : E1
+              </span>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-[#0B0C10]/50 backdrop-blur-xs">
+<div class="w-12 h-12 rounded-full bg-[#E23636] text-white flex items-center justify-center glow-primary-box transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="w-full bg-[#283442] h-1.5 relative">
+<div class="bg-gradient-to-r from-[#E23636] to-[#45A29E] h-full rounded-r" style="width: 24%;"></div>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-white">Singularity Zero</h3>
+<p class="text-body-sm font-body-sm text-[#C5C6C7] flex items-center gap-2 mt-0.5">
+<span>Episode 1 • Event Horizon Entry</span>
+<span class="text-[#45A29E]/40">•</span>
+<span class="text-[#E23636] font-medium">52m left</span>
+</p>
+</div>
+<button class="p-2 rounded-lg bg-[#161D26] hover:bg-[#242F3C] text-[#C5C6C7] hover:text-white transition-colors" title="Episode details">
+<span class="material-symbols-outlined text-lg">info</span>
+</button>
+</div>
+</div>
+<!-- Continue Card 3 -->
+<div class="group relative rounded-xl overflow-hidden bg-[#1F2833] border border-[#45A29E]/25 hover:border-[#E23636]/70 transition-all duration-300 hover:shadow-2xl hover:shadow-[#0B0C10]">
+<div class="relative aspect-video w-full overflow-hidden">
+<img alt="The Cold Protocol Continue Watching" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A high-stakes clandestine meeting in an underground Nordic bunker with frozen glass walls and sleek metallic military terminals bathed in cold steel blue." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBN5qQldl0gd_14-pxcDYpoEJNp0uzSPxiFN3y5jdN4xWRBypKOjJOh5XoYn2Pf9nz63_bv73TOqRSkPFtU9cshYkICX4Strj6Mh93tcB161WSkmgb6yH8WxkPxU_WVpI1N65Qao69weR58cfBKSMey-syZHyOdPmK4v8fW3a8c_hHwWze2DW6TkLqjNqKG6sUXFD1ZcJcm8lsV7njSit-1Jq5b4_jpAaZnOHSjpd5IJdv4SHiN-xj"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1F2833] via-transparent to-transparent"></div>
+<span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-[#0B0C10]/85 backdrop-blur-md text-label-sm font-label-sm text-[#45A29E] border border-[#45A29E]/40">
+                Film
+              </span>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-[#0B0C10]/50 backdrop-blur-xs">
+<div class="w-12 h-12 rounded-full bg-[#E23636] text-white flex items-center justify-center glow-primary-box transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="w-full bg-[#283442] h-1.5 relative">
+<div class="bg-gradient-to-r from-[#E23636] to-[#45A29E] h-full rounded-r" style="width: 89%;"></div>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-white">The Cold Protocol</h3>
+<p class="text-body-sm font-body-sm text-[#C5C6C7] flex items-center gap-2 mt-0.5">
+<span>Part III • Extraction Phase</span>
+<span class="text-[#45A29E]/40">•</span>
+<span class="text-[#E23636] font-medium">12m left</span>
+</p>
+</div>
+<button class="p-2 rounded-lg bg-[#161D26] hover:bg-[#242F3C] text-[#C5C6C7] hover:text-white transition-colors" title="Episode details">
+<span class="material-symbols-outlined text-lg">info</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: FLIPPLAY ORIGINALS (Portrait Posters with Ember Ranks #1 to #5) -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-6 bg-gradient-to-b from-[#E23636] to-[#45A29E] rounded-full"></div>
+<div>
+<h2 class="text-headline-lg font-headline-lg text-white tracking-tight">FlipPlay Originals • Top Ranked</h2>
+<p class="text-body-sm font-body-sm text-[#C5C6C7]">Cinematic mastery engineered in Ultra-HD &amp; Atmos 7.1</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Previous" class="w-10 h-10 rounded-full bg-[#1F2833] border border-[#45A29E]/30 flex items-center justify-center text-white hover:border-[#45A29E] transition-colors">
+<span class="material-symbols-outlined">west</span>
+</button>
+<button aria-label="Next" class="w-10 h-10 rounded-full bg-[#1F2833] border border-[#45A29E]/30 flex items-center justify-center text-white hover:border-[#45A29E] transition-colors">
+<span class="material-symbols-outlined">east</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
+<!-- Rank 1 Card -->
+<div class="group relative rounded-xl overflow-hidden bg-[#161D26] border border-[#45A29E]/20 hover:border-[#E23636]/90 transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_24px_rgba(226,54,54,0.35)] flex flex-col">
+<div class="relative aspect-[2/3] w-full overflow-hidden">
+<img alt="Poster for Rank 1 Original" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Intense vertical theatrical movie poster of a masked cyborg warrior holding a glowing amber thermal katana in a foggy dark metropolis with sharp Japanese typography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4QEYxzbueXqwnw8DycXAFNyFlNN_AxTwhzPweeKAtFgBEO14JOh8LHnTrvEHSvuHKasE0sDSMbJQkSz-BVcNgOEGI9uclrfpSH_eoZOnAknglTqiflRM_rhePzUrY8szcwGRot_eYux0xZxz5ZUN9G_nZl0n9pmDhfkI3Tnc3Icxb0aMCJMBXWrrTSuQHq82ILhQaXlDYNy_b1Mc420untrdJqjjBrIWJSf6hRlpGzdJ7nJwuFKJQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0B0C10] via-[#0B0C10]/30 to-transparent"></div>
+<!-- Glowing Ember Rank Badge -->
+<div class="absolute top-2 left-2 w-9 h-9 rounded-lg bg-gradient-to-br from-[#E23636] to-[#a31515] text-white font-headline-md font-headline-md font-bold flex items-center justify-center glow-primary-box">
+                #1
+              </div>
+<!-- Quality tag -->
+<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#0B0C10]/80 text-[#45A29E] border border-[#45A29E]/40">
+                4K HDR
+              </span>
+<!-- Hover Instant Action Bar -->
+<div class="absolute inset-x-2 bottom-3 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-200 flex items-center justify-between p-2 rounded-lg bg-[#1F2833]/90 backdrop-blur-md border border-[#45A29E]/30">
+<button class="w-8 h-8 rounded-full bg-[#E23636] text-white flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex items-center gap-1.5">
+<span class="text-[#45A29E] text-xs font-bold font-label-sm">99% Match</span>
+<span class="text-[#C5C6C7] text-[10px] border border-[#45A29E]/40 px-1 rounded">18+</span>
+</div>
+</div>
+</div>
+<div class="p-3">
+<h3 class="text-headline-sm font-headline-sm text-white truncate">Ghost Protocol: 2099</h3>
+<p class="text-label-sm font-label-sm text-[#45A29E] mt-0.5">Sci-Fi • Cyber Thriller</p>
+</div>
+</div>
+<!-- Rank 2 Card -->
+<div class="group relative rounded-xl overflow-hidden bg-[#161D26] border border-[#45A29E]/20 hover:border-[#E23636]/90 transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_24px_rgba(226,54,54,0.35)] flex flex-col">
+<div class="relative aspect-[2/3] w-full overflow-hidden">
+<img alt="Poster for Rank 2 Original" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A dark psychological noir film poster showing half of a man's face shattered into geometric glowing mirrors reflecting a smoky jazz bar and vintage microphones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPtB5UDh3AcmPZfmfOQ6rnNumM-vfRFHgafXth21mN-yfLfkYdlyYHSGZBAk69U46wYXlBI6-WYxgUM5IfW4wMhjgtk_Zbdq4ensisB7rlqRG2KNq9anLkTSnkB4XoKLF6zhXFZ24SBSnm-P3d3ETU4z1LP8wzO-_1AXIzytzJvCk2JcO253CIlTrZXrRzrUY1jW6iUErgfunmWaxWX5AN0vUaQc2dQhaTtEgVSowaubD_nDKnN7-V"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0B0C10] via-[#0B0C10]/30 to-transparent"></div>
+<div class="absolute top-2 left-2 w-9 h-9 rounded-lg bg-[#242F3C]/90 text-white font-headline-md font-headline-md font-bold flex items-center justify-center border border-[#45A29E]/40">
+                #2
+              </div>
+<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#0B0C10]/80 text-[#45A29E] border border-[#45A29E]/40">
+                IMAX
+              </span>
+<div class="absolute inset-x-2 bottom-3 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-200 flex items-center justify-between p-2 rounded-lg bg-[#1F2833]/90 backdrop-blur-md border border-[#45A29E]/30">
+<button class="w-8 h-8 rounded-full bg-[#E23636] text-white flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex items-center gap-1.5">
+<span class="text-[#45A29E] text-xs font-bold font-label-sm">97% Match</span>
+<span class="text-[#C5C6C7] text-[10px] border border-[#45A29E]/40 px-1 rounded">16+</span>
+</div>
+</div>
+</div>
+<div class="p-3">
+<h3 class="text-headline-sm font-headline-sm text-white truncate">Fractured Mind</h3>
+<p class="text-label-sm font-label-sm text-[#45A29E] mt-0.5">Psychological • Neo-Noir</p>
+</div>
+</div>
+<!-- Rank 3 Card -->
+<div class="group relative rounded-xl overflow-hidden bg-[#161D26] border border-[#45A29E]/20 hover:border-[#E23636]/90 transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_24px_rgba(226,54,54,0.35)] flex flex-col">
+<div class="relative aspect-[2/3] w-full overflow-hidden">
+<img alt="Poster for Rank 3 Original" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An ethereal high-tech anime fantasy poster featuring a girl with glowing stellar hair overlooking an ancient floating citadel surrounded by energy aurora ribbons." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQRMMDR81KVjODiIYiBOZJg58qhpr_GUSumbK30bsM-qxFoMzU29qgor2QYgZ6j1HVDtcCQrKgAZK7pQzoYxJ0gXv6enb0VBPfWa1DMfwqabVnd9JtHGj8EDZnTxP8O-qYZ0aTD-jby6rP7-JExzAgjlZI4gREYy0jupOSfI4MHILOX7sTnuxet7aEdOXDhTy1MocyCBj0IvtYW7W0-szJ3GTVVtDeTj4g_XESWuSqoIBnHDs6aLmn"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0B0C10] via-[#0B0C10]/30 to-transparent"></div>
+<div class="absolute top-2 left-2 w-9 h-9 rounded-lg bg-[#242F3C]/90 text-white font-headline-md font-headline-md font-bold flex items-center justify-center border border-[#45A29E]/40">
+                #3
+              </div>
+<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#0B0C10]/80 text-[#45A29E] border border-[#45A29E]/40">
+                ATMOS
+              </span>
+<div class="absolute inset-x-2 bottom-3 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-200 flex items-center justify-between p-2 rounded-lg bg-[#1F2833]/90 backdrop-blur-md border border-[#45A29E]/30">
+<button class="w-8 h-8 rounded-full bg-[#E23636] text-white flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex items-center gap-1.5">
+<span class="text-[#45A29E] text-xs font-bold font-label-sm">96% Match</span>
+<span class="text-[#C5C6C7] text-[10px] border border-[#45A29E]/40 px-1 rounded">13+</span>
+</div>
+</div>
+</div>
+<div class="p-3">
+<h3 class="text-headline-sm font-headline-sm text-white truncate">Aether Veil</h3>
+<p class="text-label-sm font-label-sm text-[#45A29E] mt-0.5">Anime • Epic Fantasy</p>
+</div>
+</div>
+<!-- Rank 4 Card -->
+<div class="group relative rounded-xl overflow-hidden bg-[#161D26] border border-[#45A29E]/20 hover:border-[#E23636]/90 transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_24px_rgba(226,54,54,0.35)] flex flex-col">
+<div class="relative aspect-[2/3] w-full overflow-hidden">
+<img alt="Poster for Rank 4 Original" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A grim deep-sea submarine thriller poster with an illuminated bathysphere confronting an ancient colossal bioluminescent leviathan in the dark abyss." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDas13H6CaoGRCQj_vmI-KY5320gSjoIGkT0vacDTzPS1kJf8pdEkRrEN-J_aQGYgTKk_9M0l0Tm94KAqIOMRSIViA4hsOiGWa65H6i8Wa4LH3iLxfoIgJW-o09owzua6ADrcoNXyxeFJ4qQNu15WrsG5_KyMkjf4_KQzgws7Yo_0HVdi8M9lEMarALtE-OoLXKYHLodW6g0eTg3VkIuFYqSf2pQ6ttGBvFlHav2XA5yA7zC1CcEJfm"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0B0C10] via-[#0B0C10]/30 to-transparent"></div>
+<div class="absolute top-2 left-2 w-9 h-9 rounded-lg bg-[#242F3C]/90 text-white font-headline-md font-headline-md font-bold flex items-center justify-center border border-[#45A29E]/40">
+                #4
+              </div>
+<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#0B0C10]/80 text-[#45A29E] border border-[#45A29E]/40">
+                4K UHD
+              </span>
+<div class="absolute inset-x-2 bottom-3 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-200 flex items-center justify-between p-2 rounded-lg bg-[#1F2833]/90 backdrop-blur-md border border-[#45A29E]/30">
+<button class="w-8 h-8 rounded-full bg-[#E23636] text-white flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex items-center gap-1.5">
+<span class="text-[#45A29E] text-xs font-bold font-label-sm">94% Match</span>
+<span class="text-[#C5C6C7] text-[10px] border border-[#45A29E]/40 px-1 rounded">16+</span>
+</div>
+</div>
+</div>
+<div class="p-3">
+<h3 class="text-headline-sm font-headline-sm text-white truncate">Abyssal Reach</h3>
+<p class="text-label-sm font-label-sm text-[#45A29E] mt-0.5">Horror • Mystery</p>
+</div>
+</div>
+<!-- Rank 5 Card -->
+<div class="group relative rounded-xl overflow-hidden bg-[#161D26] border border-[#45A29E]/20 hover:border-[#E23636]/90 transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_24px_rgba(226,54,54,0.35)] flex flex-col">
+<div class="relative aspect-[2/3] w-full overflow-hidden">
+<img alt="Poster for Rank 5 Original" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Fast paced urban heist poster with sports vehicles tearing through modern Singapore highway illuminated by incandescent orange streetlights and speed motion blur." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADZfWKJcolhFWJV8lnphhzvz5YwLoLiYad-KJi8DVVXzzS3NCOmdj8C2qgPgw4D7ptw7QPzDmTLCGcb34-hIVJLSC4oedPuZaw2Y3krVeh8EJTMqNUqtYNMBW-0ADiYAtFHmJV1tdW_dJjADNK31Fmdc__G2UdUJu0XzAFwvpOaOMGGpmOTPHPCjHGf318LoZIgeOQHZqvboTxfxLT3m1yckPfcBsJzDbyCzRI2vEXoKldsXV2M0pd"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0B0C10] via-[#0B0C10]/30 to-transparent"></div>
+<div class="absolute top-2 left-2 w-9 h-9 rounded-lg bg-[#242F3C]/90 text-white font-headline-md font-headline-md font-bold flex items-center justify-center border border-[#45A29E]/40">
+                #5
+              </div>
+<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#0B0C10]/80 text-[#45A29E] border border-[#45A29E]/40">
+                VISION
+              </span>
+<div class="absolute inset-x-2 bottom-3 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-200 flex items-center justify-between p-2 rounded-lg bg-[#1F2833]/90 backdrop-blur-md border border-[#45A29E]/30">
+<button class="w-8 h-8 rounded-full bg-[#E23636] text-white flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex items-center gap-1.5">
+<span class="text-[#45A29E] text-xs font-bold font-label-sm">91% Match</span>
+<span class="text-[#C5C6C7] text-[10px] border border-[#45A29E]/40 px-1 rounded">16+</span>
+</div>
+</div>
+</div>
+<div class="p-3">
+<h3 class="text-headline-sm font-headline-sm text-white truncate">Apex Circuit</h3>
+<p class="text-label-sm font-label-sm text-[#45A29E] mt-0.5">Action • High Octane</p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: TRENDING ACROSS INDONESIA & GLOBAL (Widescreen Bento Grid) -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-6 bg-gradient-to-b from-[#E23636] to-[#45A29E] rounded-full"></div>
+<div>
+<h2 class="text-headline-lg font-headline-lg text-white tracking-tight">Trending Across Indonesia &amp; Global</h2>
+<p class="text-body-sm font-body-sm text-[#C5C6C7]">Real-time concurrency rankings updated 5 minutes ago</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-[#45A29E] bg-[#45A29E]/15 border border-[#45A29E]/30 px-3 py-1 rounded-full">
+<span class="w-2 h-2 rounded-full bg-[#45A29E] animate-pulse"></span>
+            1.4M Active Viewers
+          </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Trending Widescreen 1 -->
+<div class="group relative rounded-xl overflow-hidden bg-[#1F2833] border border-[#45A29E]/25 hover:border-[#45A29E] transition-all duration-300">
+<div class="relative aspect-video w-full overflow-hidden">
+<img alt="The Raid of Sunda Straits Trending Still" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="High intensity tactical squad advancing through an offshore oil platform in Indonesia under raging thunderstorms with neon emergency lamps reflecting on wet armor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrnX8AafZNogNnjLkm_yMM18dHi-LQTR7zzNnkg--3Qb4ChYvxp8h3tmRIC2XzSssGmdcSHdvTmyTobp20DKZ42K2nPY1XyrxeF67xMfhRdqga5KMINHC77b8LtWBiwJ599gK8bak_MHUgGJGqwVzUxuN8nI2CYmc4lbPORskNHMOZwMaeAzYPpgAZAtgWMjCBRQJ2jBhN6_UoZkoK2NeGxL0vebVP138iCWZBUr3WGB85ysTvawo9"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1F2833] via-[#1F2833]/30 to-transparent"></div>
+<!-- Match Pill -->
+<span class="absolute top-3 left-3 px-2 py-0.5 rounded text-label-sm font-label-sm bg-[#0B0C10]/80 text-[#45A29E] border border-[#45A29E]/40">
+                #1 in Indonesia Today
+              </span>
+<!-- Duration Pill -->
+<span class="absolute bottom-3 right-3 px-2 py-0.5 rounded text-label-sm font-label-sm bg-[#0B0C10]/80 text-white">
+                2h 18m
+              </span>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-white group-hover:text-[#E23636] transition-colors">Sunda Breach Protocol</h3>
+<div class="flex items-center gap-2 mt-1 text-label-sm font-label-sm text-[#C5C6C7]">
+<span>Action / Thriller</span>
+<span>•</span>
+<span class="text-[#45A29E]">Dolby Atmos</span>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-[#161D26] hover:bg-[#E23636] hover:text-white text-white flex items-center justify-center border border-[#45A29E]/30 transition-all duration-200" title="Quick Add">
+<span class="material-symbols-outlined text-lg">bookmark_add</span>
+</button>
+</div>
+</div>
+<!-- Trending Widescreen 2 -->
+<div class="group relative rounded-xl overflow-hidden bg-[#1F2833] border border-[#45A29E]/25 hover:border-[#45A29E] transition-all duration-300">
+<div class="relative aspect-video w-full overflow-hidden">
+<img alt="Cyberpunk Bali 2088 Trending Still" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Futuristic holographic temple in Bali with neon energy lanterns floating above ocean water and flying drones illuminated in warm amber and tropical cyan." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKk9AABsRpg8_MaazdK8KIG_uLDcrsaBNelarUP7t7ym8wr9Rli0ebH3X3oDv2jOC7eLAAFIZIG42P8R8A1zT_cglN84eoNJlTRNsMnPxvN_-MaTNSJ-Hlo6gnR-NF2rvYZKQuywgC__mu2zVDaJzLYQrzjCt9H1hiwb5HrMH7906rptbJv4690C1LMIH2PPFtGVesSXpvJFzf9w76pz_wTT149gkBoa7PCs0aQLVK8NS2xm96Jp2b"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1F2833] via-[#1F2833]/30 to-transparent"></div>
+<span class="absolute top-3 left-3 px-2 py-0.5 rounded text-label-sm font-label-sm bg-[#0B0C10]/80 text-[#45A29E] border border-[#45A29E]/40">
+                #2 Worldwide
+              </span>
+<span class="absolute bottom-3 right-3 px-2 py-0.5 rounded text-label-sm font-label-sm bg-[#0B0C10]/80 text-white">
+                1h 54m
+              </span>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-white group-hover:text-[#E23636] transition-colors">Dewata Cyber Grid</h3>
+<div class="flex items-center gap-2 mt-1 text-label-sm font-label-sm text-[#C5C6C7]">
+<span>Sci-Fi / Mystery</span>
+<span>•</span>
+<span class="text-[#45A29E]">4K 120 FPS</span>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-[#161D26] hover:bg-[#E23636] hover:text-white text-white flex items-center justify-center border border-[#45A29E]/30 transition-all duration-200" title="Quick Add">
+<span class="material-symbols-outlined text-lg">bookmark_add</span>
+</button>
+</div>
+</div>
+<!-- Trending Widescreen 3 -->
+<div class="group relative rounded-xl overflow-hidden bg-[#1F2833] border border-[#45A29E]/25 hover:border-[#45A29E] transition-all duration-300">
+<div class="relative aspect-video w-full overflow-hidden">
+<img alt="Tokyo Underground Syndicates Trending Still" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Stylized neon underground train station in Shinjuku with rain-soaked passengers and deep amber neon advertising screens in a gritty neo-noir cinematic frame." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9kSOlsLGqC2S-hIw-h-Zx3fhdlgN-pqBfYtTturGJGqc0O1-kEoyvjkIQHfRM_ENCPReV6Gnq06Ut_kV1g8IZCbKxtHNM2Do8RftlbwLlxpvbKU8SLUkpOeFLVyxoQktBh6KZkNXpitdtqOwH3QvkIRPfChletApxvbe2rMfGeDRAmiw_eZm3hxaIubAE65avFQrAusqWtulzoG56A4AO_5jjnAGFhbP0oV3UWO1PyjLeEpT6j5dx"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1F2833] via-[#1F2833]/30 to-transparent"></div>
+<span class="absolute top-3 left-3 px-2 py-0.5 rounded text-label-sm font-label-sm bg-[#0B0C10]/80 text-[#45A29E] border border-[#45A29E]/40">
+                Critically Acclaimed
+              </span>
+<span class="absolute bottom-3 right-3 px-2 py-0.5 rounded text-label-sm font-label-sm bg-[#0B0C10]/80 text-white">
+                2h 05m
+              </span>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-white group-hover:text-[#E23636] transition-colors">Midnight Line: Shinjuku</h3>
+<div class="flex items-center gap-2 mt-1 text-label-sm font-label-sm text-[#C5C6C7]">
+<span>Crime / Drama</span>
+<span>•</span>
+<span class="text-[#45A29E]">HDR10+</span>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-[#161D26] hover:bg-[#E23636] hover:text-white text-white flex items-center justify-center border border-[#45A29E]/30 transition-all duration-200" title="Quick Add">
+<span class="material-symbols-outlined text-lg">bookmark_add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: INTERACTIVE CONTACT & VIP INNER CIRCLE FORM -->
+<section class="relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#1F2833] to-[#0B0C10] border border-[#45A29E]/30 p-8 md:p-14 shadow-2xl">
+<!-- Background Ambient Glow -->
+<div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-[#E23636]/15 filter blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-[#45A29E]/15 filter blur-3xl pointer-events-none"></div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Column: VIP Perks & Studio Connection -->
+<div class="lg:col-span-5 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-label-sm font-label-sm bg-[#45A29E]/15 text-[#45A29E] border border-[#45A29E]/30">
+<span class="material-symbols-outlined text-sm">verified</span>
+              Exclusive Access Tier
+            </div>
+<h2 class="text-headline-lg md:text-display-lg font-headline-lg text-white tracking-tight leading-tight">
+              Join the FlipPlay <span class="bg-gradient-to-r from-[#E23636] to-[#45A29E] bg-clip-text text-transparent">Inner Circle</span>
+</h2>
+<p class="text-body-md font-body-md text-[#C5C6C7] leading-relaxed">
+              Connect directly with our cinematic engineering studio. Submit playback telemetry, request master titles, or claim your private invitation to our 4K Lossless Audio Beta.
+            </p>
+<!-- Perks Checklist -->
+<div class="space-y-4 pt-2">
+<div class="flex items-start gap-3.5">
+<div class="w-8 h-8 rounded-lg bg-[#161D26] border border-[#45A29E]/30 flex items-center justify-center text-[#E23636] shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">movie_filter</span>
+</div>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-white text-base">Exclusive Director Q&amp;As</h4>
+<p class="text-body-sm font-body-sm text-[#C5C6C7]">Live interactive roundtables with visionaries behind FlipPlay Originals.</p>
+</div>
+</div>
+<div class="flex items-start gap-3.5">
+<div class="w-8 h-8 rounded-lg bg-[#161D26] border border-[#45A29E]/30 flex items-center justify-center text-[#45A29E] shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-base">graphic_eq</span>
+</div>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-white text-base">Lossless 24-bit Audio Master Beta</h4>
+<p class="text-body-sm font-body-sm text-[#C5C6C7]">Experience uncompressed multi-channel studio stems directly through supported DACs.</p>
+</div>
+</div>
+<div class="flex items-start gap-3.5">
+<div class="w-8 h-8 rounded-lg bg-[#161D26] border border-[#45A29E]/30 flex items-center justify-center text-[#45A29E] shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-base">confirmation_number</span>
+</div>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-white text-base">Advance Screener Invites</h4>
+<p class="text-body-sm font-body-sm text-[#C5C6C7]">Vote on early rough cuts and shape the final theatrical release.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sleek Floating Glass Form -->
+<div class="lg:col-span-7 bg-[#1F2833]/90 border border-[#45A29E]/30 rounded-2xl p-6 md:p-8 backdrop-blur-xl">
+<form class="space-y-5" onsubmit="event.preventDefault(); alert('VIP Transmission Sent! Check your inbox for security credentials.');">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<!-- Full Name -->
+<div class="space-y-1.5">
+<label class="text-label-md font-label-md text-[#C5C6C7]">Full Legal Name</label>
+<div class="relative">
+<input class="w-full bg-[#161D26] border border-[#45A29E]/30 focus:border-[#45A29E] focus:ring-1 focus:ring-[#45A29E]/40 rounded-xl px-4 py-3 text-body-md font-body-md text-white placeholder:text-[#C5C6C7]/50 outline-none transition-all" placeholder="e.g. Elena Rostova" required="" type="text"/>
+</div>
+</div>
+<!-- Email Address -->
+<div class="space-y-1.5">
+<label class="text-label-md font-label-md text-[#C5C6C7]">Email Address</label>
+<div class="relative">
+<input class="w-full bg-[#161D26] border border-[#45A29E]/30 focus:border-[#45A29E] focus:ring-1 focus:ring-[#45A29E]/40 rounded-xl px-4 py-3 text-body-md font-body-md text-white placeholder:text-[#C5C6C7]/50 outline-none transition-all" placeholder="elena@cinephile.io" required="" type="email"/>
+</div>
+</div>
+</div>
+<!-- Topic Dropdown -->
+<div class="space-y-1.5">
+<label class="text-label-md font-label-md text-[#C5C6C7]">Transmission Category</label>
+<select class="w-full bg-[#161D26] border border-[#45A29E]/30 focus:border-[#45A29E] focus:ring-1 focus:ring-[#45A29E]/40 rounded-xl px-4 py-3 text-body-md font-body-md text-white outline-none transition-all">
+<option class="bg-[#1F2833] text-white" value="vip">VIP Inner Circle Early Access Pass</option>
+<option class="bg-[#1F2833] text-white" value="director">Creator &amp; Director Partnership Inquiries</option>
+<option class="bg-[#1F2833] text-white" value="request">Master Title / Dolby Atmos Request</option>
+<option class="bg-[#1F2833] text-white" value="diagnostics">Ultra-HD Playback Telemetry &amp; Diagnostics</option>
+</select>
+</div>
+<!-- Message Textarea -->
+<div class="space-y-1.5">
+<label class="text-label-md font-label-md text-[#C5C6C7]">Message or Audio/Visual Spec Details</label>
+<textarea class="w-full bg-[#161D26] border border-[#45A29E]/30 focus:border-[#45A29E] focus:ring-1 focus:ring-[#45A29E]/40 rounded-xl px-4 py-3 text-body-md font-body-md text-white placeholder:text-[#C5C6C7]/50 outline-none transition-all resize-none" placeholder="Tell us about your home cinema configuration, specific film requests, or VIP membership inquiries..." rows="3"></textarea>
+</div>
+<!-- Checkbox -->
+<div class="flex items-center gap-3 pt-1">
+<input checked="" class="rounded bg-[#161D26] border-[#45A29E]/40 text-[#E23636] focus:ring-[#E23636]/30 w-4 h-4" id="telemetry-consent" type="checkbox"/>
+<label class="text-body-sm font-body-sm text-[#C5C6C7] cursor-pointer" for="telemetry-consent">
+                  Send me ultra-high-definition film invitations &amp; master lossless release notices.
+                </label>
+</div>
+<!-- Submit Button -->
+<button class="w-full py-4 rounded-xl bg-gradient-to-r from-[#E23636] via-[#d42d2d] to-[#E23636] text-white font-headline-sm text-headline-sm font-bold glow-primary-box hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined text-xl">send</span>
+                Send Transmission &amp; Claim VIP Perks
+              </button>
+</form>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- CINEMATIC FOOTER (From Shared Components Blueprint) -->
+<footer class="w-full bg-[#0B0C10] border-t border-[#45A29E]/20 flat no shadows">
+<div class="w-full max-w-[1728px] mx-auto px-8 md:px-16 py-16 flex flex-col gap-12">
+<!-- Top Row: Branding, Summary, Newsletter -->
+<div class="flex flex-col lg:flex-row justify-between items-start gap-10">
+<div class="max-w-md space-y-4">
+<div class="text-headline-md font-headline-md font-bold text-white flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-gradient-to-br from-[#E23636] to-[#45A29E] flex items-center justify-center text-white text-lg font-bold">
+              FP
+            </div>
+<span>FlipPlay</span>
+</div>
+<p class="text-body-sm font-body-sm text-[#C5C6C7]">
+            © 2025 FlipPlay Inc. All rights reserved. Ultra-HD streaming experiences engineered for cinematic purists.
+          </p>
+</div>
+<!-- Newsletter subscription -->
+<div class="w-full max-w-md space-y-2">
+<span class="text-label-md font-label-md text-white uppercase tracking-wider">Stay Synchronized</span>
+<p class="text-body-sm font-body-sm text-[#C5C6C7]">Receive weekly curated screeners and festival premieres directly.</p>
+<div class="flex gap-2 pt-1">
+<input class="w-full bg-[#1F2833] border border-[#45A29E]/30 rounded-lg px-4 py-2.5 text-body-sm font-body-sm text-white focus:outline-none focus:border-[#45A29E]" placeholder="Enter your VIP email" type="email"/>
+<button class="px-5 py-2.5 rounded-lg bg-[#242F3C] hover:bg-[#2c3847] text-white font-label-md text-label-md transition-colors whitespace-nowrap">
+              Join
+            </button>
+</div>
+</div>
+</div>
+<!-- Center Row: Links Grid based on Shared Components -->
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 pt-4 border-t border-[#45A29E]/15">
+<div>
+<h5 class="text-label-md font-label-md text-white mb-3 font-semibold">Catalog</h5>
+<ul class="space-y-2 text-body-sm font-body-sm">
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">Browse</a></li>
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">Originals</a></li>
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">IMAX Enhanced</a></li>
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">Award Winners</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-label-md font-label-md text-white mb-3 font-semibold">Membership</h5>
+<ul class="space-y-2 text-body-sm font-body-sm">
+<li><a class="text-[#E23636] font-semibold" href="#">Account &amp; VIP</a></li>
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">Gift Subscriptions</a></li>
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">Inner Circle Lounge</a></li>
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">Redeem Voucher</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-label-md font-label-md text-white mb-3 font-semibold">Hardware</h5>
+<ul class="space-y-2 text-body-sm font-body-sm">
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">Supported Devices</a></li>
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">Apple TV 4K / Android TV</a></li>
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">PlayStation 5 &amp; Xbox</a></li>
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">Audiophile DAC Setup</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-label-md font-label-md text-white mb-3 font-semibold">Engineering</h5>
+<ul class="space-y-2 text-body-sm font-body-sm">
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">Audio/Visual Standards</a></li>
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">System Diagnostics</a></li>
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">Bitrate Speed Test</a></li>
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">Developer API</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-label-md font-label-md text-white mb-3 font-semibold">Governance</h5>
+<ul class="space-y-2 text-body-sm font-body-sm">
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">Legal &amp; Privacy</a></li>
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">Cookie Preferences</a></li>
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">Content Ratings Info</a></li>
+<li><a class="text-[#C5C6C7] hover:text-white transition-colors hover:text-[#45A29E]" href="#">Corporate Inquiries</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-label-md font-label-md text-white mb-3 font-semibold">Locale &amp; Region</h5>
+<div class="space-y-3">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#1F2833] border border-[#45A29E]/30 text-body-sm font-body-sm text-white">
+<span class="material-symbols-outlined text-sm">language</span>
+<select class="bg-transparent border-0 p-0 text-body-sm font-body-sm focus:ring-0 cursor-pointer text-white">
+<option class="bg-[#1F2833] text-white" value="id">Indonesia (ID)</option>
+<option class="bg-[#1F2833] text-white" selected="" value="en">English (Global)</option>
+<option class="bg-[#1F2833] text-white" value="ja">日本語 (JP)</option>
+</select>
+</div>
+<div class="text-label-sm font-label-sm text-[#45A29E]">
+              Server Node: JKT-SG-10Gbps
+            </div>
+</div>
+</div>
+</div>
+<!-- Bottom Bar -->
+<div class="pt-6 border-t border-[#45A29E]/15 flex flex-col md:flex-row justify-between items-center gap-4 text-body-sm font-body-sm text-[#C5C6C7]">
+<div class="flex items-center gap-6">
+<span>Dolby Vision and Dolby Atmos are registered trademarks of Dolby Laboratories.</span>
+</div>
+<div class="flex items-center gap-4 text-[#C5C6C7]">
+<a aria-label="FlipPlay on X / Twitter" class="hover:text-[#E23636] transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">public</span>
+</a>
+<a aria-label="FlipPlay Discord Community" class="hover:text-[#E23636] transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">forum</span>
+</a>
+<a aria-label="FlipPlay GitHub Developer Portal" class="hover:text-[#E23636] transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">terminal</span>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

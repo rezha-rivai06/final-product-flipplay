@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay</title>
+    <link rel="stylesheet" href="./output.css">
+</head>
+
+<body class="bg-slate-950">
+    <div id="mobile-menu" class="mobile-menu-overlay fixed inset-0 bg-slate-950/95 backdrop-blur-xl z-[100] transform -translate-x-full transition-transform duration-300 xl:hidden">
+        <div class="flex flex-col h-full p-8 pt-10">
+            <div class="flex justify-between items-center mb-12">
+                <a href="#" class="brand-logo text-3xl font-bold tracking-tight text-white flex items-center gap-2">
+                    <span>Flip<span class="text-[#E23636]">Play</span></span>
+                </a>
+                <button id="close-menu-btn" class="text-gray-400 hover:text-[#E23636] transition-colors p-2 -mr-2 outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <ul class="flex flex-col gap-8 text-xl font-semibold text-gray-300">
+                <li><a href="#hero-section" class="mobile-nav-link text-white border-l-4 border-[#E23636] pl-4 block transition-colors">Beranda</a></li>
+                <li><a href="#movies-section" class="mobile-nav-link hover:text-[#E23636] pl-4 block transition-colors">Film</a></li>
+                <li><a href="#originals-section" class="mobile-nav-link hover:text-[#E23636] pl-4 block transition-colors">Daftar Saya</a></li>
+                <li><a href="#films-section" class="mobile-nav-link hover:text-[#E23636] pl-4 block transition-colors">Ranking Teratas</a></li>
+                <li><a href="#popular-section" class="mobile-nav-link hover:text-[#E23636] pl-4 block transition-colors">Populer</a></li>
+                <li><a href="#contact-section" class="mobile-nav-link hover:text-[#E23636] pl-4 block transition-colors">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <nav
+        class="navbar fixed top-0 left-0 right-0 z-50 w-full bg-slate-900/80 backdrop-blur-md border-b border-slate-700 shadow-lg">
+        <div class="navbar-container flex justify-between items-center w-full px-8 md:px-16 lg:px-24 h-20">
+
+
+            <div class="nav-brand-group flex items-center gap-4 lg:gap-8">
+                <button id="hamburger-btn" type="button"
+                    class="hamburger-btn xl:hidden flex items-center justify-center p-1 text-gray-300 hover:text-white transition-colors"
+                    aria-label="Menu">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+
+                <a href="#" class="brand-logo text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                    <span>Flip<span class="text-[#E23636]">Play</span></span>
+                </a>
+
+                <nav class="nav-links hidden xl:block">
+                    <ul class="nav-menu relative flex items-center gap-6 text-sm font-semibold whitespace-nowrap pb-1">
+                        <li><a href="#hero-section" class="desktop-nav-link text-white transition-colors duration-300 py-1 block">Beranda</a></li>
+                        <li><a href="#movies-section" class="desktop-nav-link text-gray-400 hover:text-[#E23636] transition-colors duration-300 py-1 block">Film</a></li>
+                        <li><a href="#originals-section" class="desktop-nav-link text-gray-400 hover:text-[#E23636] transition-colors duration-300 py-1 block">Daftar Saya</a></li>
+                        <li><a href="#films-section" class="desktop-nav-link text-gray-400 hover:text-[#E23636] transition-colors duration-300 py-1 block">Ranking Teratas</a></li>
+                        <li><a href="#popular-section" class="desktop-nav-link text-gray-400 hover:text-[#E23636] transition-colors duration-300 py-1 block">Populer</a></li>
+                        <li><a href="#contact-section" class="desktop-nav-link text-gray-400 hover:text-[#E23636] transition-colors duration-300 py-1 block">Contact</a></li>
+
+                        <span id="nav-indicator" class="absolute bottom-0 h-[2px] bg-[#E23636] transition-all duration-300 ease-out rounded-full shadow-[0_0_10px_rgba(226,54,54,0.8)] pointer-events-none"></span>
+                    </ul>
+                </nav>
+            </div>
+
+            <div
+                class="nav-actions flex items-center justify-start gap-3 md:gap-5 flex-1 overflow-hidden sm:overflow-visible">
+
+                <div
+                    class="search-wrapper relative flex items-center justify-start w-10 h-10 sm:w-auto group/search focus-within:w-36 sm:focus-within:w-auto transition-[width] duration-500 ease-in-out rounded-full flex-shrink-0 ml-auto">
+                    <label for="searchInput"
+                        class="search-icon-label absolute left-0 flex items-center justify-center w-10 h-10 cursor-pointer z-10 sm:pointer-events-none">
+                        <img src="./assets/search.svg" alt="Search"
+                            class="w-[18px] h-[18px] opacity-70 group-focus-within/search:opacity-100 transition-opacity invert">
+                    </label>
+
+                    <input type="text" id="searchInput" placeholder="Cari Film yang kamu suka"
+                        class="search-input w-full h-10 bg-slate-800 border border-transparent sm:border-slate-600 text-white text-sm rounded-full pl-10 pr-5 focus:outline-none focus:border-[#E23636] focus:ring-1 focus:ring-[#E23636] transition-all duration-500 ease-in-out opacity-0 cursor-pointer focus-within:opacity-100 focus-within:cursor-text sm:opacity-100 sm:cursor-text sm:w-48 md:w-56 lg:w-64">
+                </div>
+
+                <button aria-label="Notifikasi"
+                    class="notification-btn flex items-center justify-center p-2 rounded-full hover:bg-slate-800 transition-colors flex-shrink-0">
+                    <img src="./assets/bell.svg" alt="Notifikasi"
+                        class="w-5 h-5 opacity-70 hover:opacity-100 transition-opacity invert">
+                </button>
+
+                <div
+                    class="avatar-profile w-10 h-10 rounded-full border-2 border-[#E23636] overflow-hidden cursor-pointer shadow-md flex-shrink-0 flex items-center justify-center">
+                    <img src="./assets/profile.jpg" alt="Avatar VIP"
+                        class="w-full h-full object-cover">
+                </div>
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="main-content pt-20">
+        <section id="hero-section" class="hero-section relative w-full h-[85vh] flex items-center overflow-hidden">
+            <div class="hero-bg absolute inset-0 bg-cover bg-center"
+                style="background-image: url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1600&q=80');">
+            </div>
+            <div class="hero-overlay absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/60 to-transparent">
+            </div>
+
+            <div class="hero-content relative z-10 w-full px-8 md:px-16 lg:px-24 pt-20 flex justify-center lg:justify-start">
+                <div class="hero-details max-w-3xl space-y-5 flex flex-col items-center lg:items-start text-center lg:text-left">
+                    <div class="hero-badges flex flex-wrap justify-center lg:justify-start items-center gap-2 lg:gap-3 font-medium">
+                        <span
+                            class="badge-exclusive px-3 py-1 rounded-full text-[10px] md:text-xs bg-red-950/40 text-red-500 border border-red-900/50 uppercase tracking-widest flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                            Exclusive Premiere
+                        </span>
+                        <span
+                            class="badge-rating px-3 py-1 rounded-md text-[10px] md:text-xs bg-slate-900/60 text-white border border-slate-700/50 flex items-center gap-1.5">
+                            <span class="text-[#45A29E]">★</span> IMDb 8.7
+                        </span>
+                        <span
+                            class="badge-resolution px-3 py-1 rounded-md text-[10px] md:text-xs bg-slate-900/60 text-white border border-slate-700/50 uppercase tracking-wider">4K
+                            Ultra HD</span>
+                        <span
+                            class="badge-audio px-3 py-1 rounded-md text-[10px] md:text-xs bg-slate-900/60 text-white border border-slate-700/50 tracking-wider">Dolby
+                            Vision • Atmos</span>
+                        <span
+                            class="badge-age px-3 py-1 rounded-md text-[10px] md:text-xs bg-slate-900/60 text-white border border-slate-700/50">13+</span>
+                    </div>
+
+                    <div class="hero-director text-[#45A29E] text-xs font-semibold tracking-widest uppercase mb-1">
+                        Directed by Christopher Nolan
+                    </div>
+
+                    <div class="hero-title">
+                        <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white tracking-tight uppercase drop-shadow-2xl">
+                            INTERSTELLAR
+                        </h1>
+                    </div>
+
+                    <div class="hero-paragraph">
+                        <p
+                            class="text-sm sm:text-base md:text-xl text-gray-300 font-light leading-relaxed max-w-3xl drop-shadow-md pb-4 px-4 sm:px-0">
+                            Masa depan umat manusia bukan di Bumi. Bergabunglah dengan tim penjelajah melintasi lubang
+                            cacing dalam misi paling penting sepanjang sejarah untuk menemukan rumah baru bagi
+                            peradaban.
+                        </p>
+                    </div>
+
+                    <div class="hero-actions flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto mt-2">
+                        <button
+                            class="btn-watch-now w-full sm:w-auto justify-center px-6 md:px-8 py-3 md:py-3.5 rounded-lg bg-gradient-to-b from-[#E23636] to-[#b01e1e] hover:from-[#f54242] hover:to-[#c42525] text-white font-bold flex items-center gap-3 transition-all shadow-[0_0_20px_rgba(226,54,54,0.3)] border border-[#E23636]/50">
+                            Watch Now
+                        </button>
+                        <button
+                            class="btn-trailer w-full sm:w-auto justify-center px-6 md:px-8 py-3 md:py-3.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 text-white font-semibold border border-[#45A29E]/50 hover:border-[#45A29E] transition-all flex items-center gap-3">
+                            Watch Trailer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="movies-section" class="movie-gallery-section w-full px-8 md:px-16 lg:px-24 py-12">
+            <div class="section-header flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div class="section-title-wrap flex items-start gap-3">
+                    <div class="section-title-bar w-1.5 h-10 bg-gradient-to-b from-[#E23636] to-[#45A29E] rounded-full mt-1"></div>
+                    <div>
+                        <h2 class="section-title text-2xl md:text-3xl font-bold text-white tracking-tight">Film</h2>
+                        <p class="section-subtitle text-xs md:text-sm text-gray-400 font-medium mt-1">
+                            cari film favorit kamu
+                        </p>
+                    </div>
+                </div>
+
+                <div class="category-pills-row flex items-center gap-2 md:gap-2.5 overflow-x-auto scrollbar-hide flex-nowrap max-w-full pb-1 mb-0 select-none">
+                    <button
+                        type="button"
+                        data-category="all"
+                        class="category-pill category-pill-active flex items-center gap-2 px-3.5 md:px-4 py-1.5 rounded-full border border-[#E23636]/80 bg-[#E23636]/10 text-white shadow-[0_0_15px_rgba(226,54,54,0.15)] whitespace-nowrap transition-all duration-200 active:scale-95 cursor-pointer text-xs md:text-sm font-bold shrink-0">
+                        <span class="category-pill-dot w-1.5 h-1.5 rounded-full bg-[#45A29E] shadow-[0_0_6px_#45A29E]"></span>
+                        <span class="category-pill-text">All</span>
+                    </button>
+                    <button
+                        type="button"
+                        data-category="action"
+                        class="category-pill flex items-center gap-2 px-3.5 md:px-4 py-1.5 rounded-full border border-slate-700 bg-[#1a1f26] text-gray-300 hover:text-white hover:border-slate-500 hover:bg-[#202731] transition-all duration-200 active:scale-95 text-xs md:text-sm font-medium whitespace-nowrap cursor-pointer shrink-0">
+                        <span class="category-pill-dot hidden w-1.5 h-1.5 rounded-full bg-[#45A29E] shadow-[0_0_6px_#45A29E]"></span>
+                        <span class="category-pill-text">Action</span>
+                    </button>
+                    <button
+                        type="button"
+                        data-category="sci-fi"
+                        class="category-pill flex items-center gap-2 px-3.5 md:px-4 py-1.5 rounded-full border border-slate-700 bg-[#1a1f26] text-gray-300 hover:text-white hover:border-slate-500 hover:bg-[#202731] transition-all duration-200 active:scale-95 text-xs md:text-sm font-medium whitespace-nowrap cursor-pointer shrink-0">
+                        <span class="category-pill-dot hidden w-1.5 h-1.5 rounded-full bg-[#45A29E] shadow-[0_0_6px_#45A29E]"></span>
+                        <span class="category-pill-text">Sci-Fi</span>
+                    </button>
+                    <button
+                        type="button"
+                        data-category="thriller"
+                        class="category-pill flex items-center gap-2 px-3.5 md:px-4 py-1.5 rounded-full border border-slate-700 bg-[#1a1f26] text-gray-300 hover:text-white hover:border-slate-500 hover:bg-[#202731] transition-all duration-200 active:scale-95 text-xs md:text-sm font-medium whitespace-nowrap cursor-pointer shrink-0">
+                        <span class="category-pill-dot hidden w-1.5 h-1.5 rounded-full bg-[#45A29E] shadow-[0_0_6px_#45A29E]"></span>
+                        <span class="category-pill-text">Thriller</span>
+                    </button>
+                    <button
+                        type="button"
+                        data-category="horror"
+                        class="category-pill flex items-center gap-2 px-3.5 md:px-4 py-1.5 rounded-full border border-slate-700 bg-[#1a1f26] text-gray-300 hover:text-white hover:border-slate-500 hover:bg-[#202731] transition-all duration-200 active:scale-95 text-xs md:text-sm font-medium whitespace-nowrap cursor-pointer shrink-0">
+                        <span class="category-pill-dot hidden w-1.5 h-1.5 rounded-full bg-[#45A29E] shadow-[0_0_6px_#45A29E]"></span>
+                        <span class="category-pill-text">Supernatural</span>
+                    </button>
+                    <button
+                        type="button"
+                        data-category="crime"
+                        class="category-pill flex items-center gap-2 px-3.5 md:px-4 py-1.5 rounded-full border border-slate-700 bg-[#1a1f26] text-gray-300 hover:text-white hover:border-slate-500 hover:bg-[#202731] transition-all duration-200 active:scale-95 text-xs md:text-sm font-medium whitespace-nowrap cursor-pointer shrink-0">
+                        <span class="category-pill-dot hidden w-1.5 h-1.5 rounded-full bg-[#45A29E] shadow-[0_0_6px_#45A29E]"></span>
+                        <span class="category-pill-text">Crime & Noir</span>
+                    </button>
+                    <button
+                        type="button"
+                        data-category="award"
+                        class="category-pill flex items-center gap-2 px-3.5 md:px-4 py-1.5 rounded-full border border-slate-700 bg-[#1a1f26] text-gray-300 hover:text-white hover:border-slate-500 hover:bg-[#202731] transition-all duration-200 active:scale-95 text-xs md:text-sm font-medium whitespace-nowrap cursor-pointer shrink-0">
+                        <span class="category-pill-dot hidden w-1.5 h-1.5 rounded-full bg-[#45A29E] shadow-[0_0_6px_#45A29E]"></span>
+                        <span class="category-pill-text">Award Winners</span>
+                    </button>
+                </div>
+            </div>
+
+            
+            <div id="noResultsMessage" class="hidden flex-col items-center justify-center py-16 text-center w-full my-6 bg-slate-900/40 border border-slate-800 rounded-2xl">
+                <div class="w-16 h-16 rounded-full bg-slate-800/80 border border-[#E23636]/30 flex items-center justify-center mb-4 text-[#E23636]">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">yahh.. Pencarian Kamu Tidak Ditemukan</h3>
+                <p class="text-gray-400 text-sm max-w-md">Tidak ada film yang ditemukan</p>
+            </div>
+
+            <div id="apiErrorMessage" class="apiErrorMessage hidden flex-col items-center justify-center py-16 text-center w-full my-6 bg-[#1a1f26]/80 border border-[#E23636]/50 rounded-2xl shadow-[0_0_30px_rgba(226,54,54,0.15)]">
+                <div class="w-16 h-16 rounded-full bg-red-950/50 border border-[#E23636]/60 flex items-center justify-center mb-4 text-[#E23636]">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2 tracking-tight">Gagal Memuat Data</h3>
+                <p class="text-gray-400 text-sm max-w-md">Terjadi kesalahan saat mengambil data. Silakan periksa koneksi internet Anda atau muat ulang halaman.</p>
+            </div>
+
+
+            <div id="skeletonContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4 lg:gap-6">
+                <!-- Skeleton 1 -->
+                <div class="skeleton-card bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col border border-slate-800/60 shadow-lg animate-pulse">
+                    <div class="relative aspect-[2/3] w-full bg-slate-800/80 overflow-hidden">
+                        <div class="absolute top-3 left-3 w-10 h-5 bg-slate-700/70 rounded"></div>
+                        <div class="absolute top-3 right-3 w-12 h-5 bg-slate-700/70 rounded"></div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow justify-between space-y-2">
+                        <div class="h-4 bg-slate-700/80 rounded w-3/4"></div>
+                        <div class="h-3 bg-slate-800 rounded w-1/2"></div>
+                    </div>
+                </div>
+                <!-- Skeleton 2 -->
+                <div class="skeleton-card bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col border border-slate-800/60 shadow-lg animate-pulse">
+                    <div class="relative aspect-[2/3] w-full bg-slate-800/80 overflow-hidden">
+                        <div class="absolute top-3 left-3 w-10 h-5 bg-slate-700/70 rounded"></div>
+                        <div class="absolute top-3 right-3 w-12 h-5 bg-slate-700/70 rounded"></div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow justify-between space-y-2">
+                        <div class="h-4 bg-slate-700/80 rounded w-3/4"></div>
+                        <div class="h-3 bg-slate-800 rounded w-1/2"></div>
+                    </div>
+                </div>
+                <!-- Skeleton 3 -->
+                <div class="skeleton-card bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col border border-slate-800/60 shadow-lg animate-pulse">
+                    <div class="relative aspect-[2/3] w-full bg-slate-800/80 overflow-hidden">
+                        <div class="absolute top-3 left-3 w-10 h-5 bg-slate-700/70 rounded"></div>
+                        <div class="absolute top-3 right-3 w-12 h-5 bg-slate-700/70 rounded"></div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow justify-between space-y-2">
+                        <div class="h-4 bg-slate-700/80 rounded w-3/4"></div>
+                        <div class="h-3 bg-slate-800 rounded w-1/2"></div>
+                    </div>
+                </div>
+                <!-- Skeleton 4 -->
+                <div class="skeleton-card bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col border border-slate-800/60 shadow-lg animate-pulse">
+                    <div class="relative aspect-[2/3] w-full bg-slate-800/80 overflow-hidden">
+                        <div class="absolute top-3 left-3 w-10 h-5 bg-slate-700/70 rounded"></div>
+                        <div class="absolute top-3 right-3 w-12 h-5 bg-slate-700/70 rounded"></div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow justify-between space-y-2">
+                        <div class="h-4 bg-slate-700/80 rounded w-3/4"></div>
+                        <div class="h-3 bg-slate-800 rounded w-1/2"></div>
+                    </div>
+                </div>
+                <!-- Skeleton 5 -->
+                <div class="skeleton-card bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col border border-slate-800/60 shadow-lg animate-pulse">
+                    <div class="relative aspect-[2/3] w-full bg-slate-800/80 overflow-hidden">
+                        <div class="absolute top-3 left-3 w-10 h-5 bg-slate-700/70 rounded"></div>
+                        <div class="absolute top-3 right-3 w-12 h-5 bg-slate-700/70 rounded"></div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow justify-between space-y-2">
+                        <div class="h-4 bg-slate-700/80 rounded w-3/4"></div>
+                        <div class="h-3 bg-slate-800 rounded w-1/2"></div>
+                    </div>
+                </div>
+                <!-- Skeleton 6 -->
+                <div class="skeleton-card bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col border border-slate-800/60 shadow-lg animate-pulse">
+                    <div class="relative aspect-[2/3] w-full bg-slate-800/80 overflow-hidden">
+                        <div class="absolute top-3 left-3 w-10 h-5 bg-slate-700/70 rounded"></div>
+                        <div class="absolute top-3 right-3 w-12 h-5 bg-slate-700/70 rounded"></div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow justify-between space-y-2">
+                        <div class="h-4 bg-slate-700/80 rounded w-3/4"></div>
+                        <div class="h-3 bg-slate-800 rounded w-1/2"></div>
+                    </div>
+                </div>
+                <!-- Skeleton 7 -->
+                <div class="skeleton-card bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col border border-slate-800/60 shadow-lg animate-pulse">
+                    <div class="relative aspect-[2/3] w-full bg-slate-800/80 overflow-hidden">
+                        <div class="absolute top-3 left-3 w-10 h-5 bg-slate-700/70 rounded"></div>
+                        <div class="absolute top-3 right-3 w-12 h-5 bg-slate-700/70 rounded"></div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow justify-between space-y-2">
+                        <div class="h-4 bg-slate-700/80 rounded w-3/4"></div>
+                        <div class="h-3 bg-slate-800 rounded w-1/2"></div>
+                    </div>
+                </div>
+                <!-- Skeleton 8 -->
+                <div class="skeleton-card bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col border border-slate-800/60 shadow-lg animate-pulse">
+                    <div class="relative aspect-[2/3] w-full bg-slate-800/80 overflow-hidden">
+                        <div class="absolute top-3 left-3 w-10 h-5 bg-slate-700/70 rounded"></div>
+                        <div class="absolute top-3 right-3 w-12 h-5 bg-slate-700/70 rounded"></div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow justify-between space-y-2">
+                        <div class="h-4 bg-slate-700/80 rounded w-3/4"></div>
+                        <div class="h-3 bg-slate-800 rounded w-1/2"></div>
+                    </div>
+                </div>
+                <!-- Skeleton 9 -->
+                <div class="skeleton-card bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col border border-slate-800/60 shadow-lg animate-pulse">
+                    <div class="relative aspect-[2/3] w-full bg-slate-800/80 overflow-hidden">
+                        <div class="absolute top-3 left-3 w-10 h-5 bg-slate-700/70 rounded"></div>
+                        <div class="absolute top-3 right-3 w-12 h-5 bg-slate-700/70 rounded"></div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow justify-between space-y-2">
+                        <div class="h-4 bg-slate-700/80 rounded w-3/4"></div>
+                        <div class="h-3 bg-slate-800 rounded w-1/2"></div>
+                    </div>
+                </div>
+                <!-- Skeleton 10 -->
+                <div class="skeleton-card bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col border border-slate-800/60 shadow-lg animate-pulse">
+                    <div class="relative aspect-[2/3] w-full bg-slate-800/80 overflow-hidden">
+                        <div class="absolute top-3 left-3 w-10 h-5 bg-slate-700/70 rounded"></div>
+                        <div class="absolute top-3 right-3 w-12 h-5 bg-slate-700/70 rounded"></div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow justify-between space-y-2">
+                        <div class="h-4 bg-slate-700/80 rounded w-3/4"></div>
+                        <div class="h-3 bg-slate-800 rounded w-1/2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="vibeGridContainer" class="movies-cards-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4 lg:gap-6">
+            
+            </div>
+        </section>
+
+        <section id="originals-section" class="continue-watching-section w-full px-8 md:px-16 lg:px-24 py-12">
+            
+            <div class="section-header flex justify-between items-center mb-8">
+                <div class="section-title-group flex items-center gap-3">
+                    <div class="section-title-bar w-1.5 h-8 bg-gradient-to-b from-[#E23636] to-[#45A29E] rounded-full">
+                    </div>
+                    <h2 class="section-title text-2xl md:text-3xl font-bold text-white tracking-tight">Lanjutkan Menonton
+                    </h2>
+                </div>
+                <a href="#"
+                    class="manage-list-link text-xs md:text-sm font-semibold text-[#E23636] hover:text-[#f54242] transition-colors">Kelola
+                    Daftar tonton &rsaquo;</a>
+            </div>
+
+            <div class="cards-grid flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible pb-4 md:pb-0 scrollbar-hide snap-x snap-mandatory -mx-8 px-8 md:mx-0 md:px-0">
+                <div
+                    class="movie-card min-w-[85vw] sm:min-w-[320px] md:min-w-0 snap-center bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col group cursor-pointer border border-transparent hover:border-[#E23636] transition-all duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(226,54,54,0.15)]">
+                    <div class="card-thumbnail relative aspect-video md:aspect-auto md:h-48 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=800&q=80"
+                            alt="Echoes of Nusantara"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div
+                            class="card-badge absolute top-3 left-3 px-2 py-0.5 bg-[#0B0C10]/80 backdrop-blur-sm border border-[#45A29E]/50 rounded text-[10px] font-bold text-[#45A29E] tracking-wider uppercase z-10">
+                            S1 : E4
+                        </div>
+                        <div
+                            class="card-play-overlay absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div
+                                class="play-btn-circle w-12 h-12 rounded-full bg-[#E23636] flex items-center justify-center transform scale-75 group-hover:scale-100 transition-transform duration-300 shadow-[0_0_15px_rgba(226,54,54,0.5)]">
+                                <svg class="w-5 h-5 text-white ml-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M4 4l12 6-12 6z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-progress w-full h-1 flex relative z-10">
+                        <div class="progress-watched h-full bg-[#E23636]" style="width: 45%;"></div>
+                        <div class="progress-remaining h-full bg-[#45A29E]" style="width: 55%;"></div>
+                    </div>
+                    <div class="card-info p-5 flex justify-between items-end flex-grow">
+                        <div class="card-text">
+                            <h3 class="movie-title text-xl font-bold text-white mb-1">Echoes of Nusantara</h3>
+                            <p class="movie-meta text-xs text-gray-400 font-medium">Episode 4 &bull; The Sub-Level Relay
+                                &bull; <span class="text-[#E23636]">38m left</span></p>
+                        </div>
+                        <button
+                            class="card-info-btn w-7 h-7 rounded-full border border-gray-500 flex items-center justify-center text-gray-400 group-hover:text-white group-hover:border-white transition-colors"
+                            aria-label="Info">
+                            <span class="text-xs font-serif italic">i</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="movie-card min-w-[85vw] sm:min-w-[320px] md:min-w-0 snap-center bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col group cursor-pointer border border-transparent hover:border-[#E23636] transition-all duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(226,54,54,0.15)]">
+                    <div class="card-thumbnail relative aspect-video md:aspect-auto md:h-48 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80"
+                            alt="Singularity Zero"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div
+                            class="card-badge absolute top-3 left-3 px-2 py-0.5 bg-[#0B0C10]/80 backdrop-blur-sm border border-[#45A29E]/50 rounded text-[10px] font-bold text-[#45A29E] tracking-wider uppercase z-10">
+                            S2 : E1
+                        </div>
+                        <div
+                            class="card-play-overlay absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div
+                                class="play-btn-circle w-12 h-12 rounded-full bg-[#E23636] flex items-center justify-center transform scale-75 group-hover:scale-100 transition-transform duration-300 shadow-[0_0_15px_rgba(226,54,54,0.5)]">
+                                <svg class="w-5 h-5 text-white ml-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M4 4l12 6-12 6z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-progress w-full h-1 flex relative z-10">
+                        <div class="progress-watched h-full bg-[#E23636]" style="width: 20%;"></div>
+                        <div class="progress-remaining h-full bg-[#45A29E]" style="width: 80%;"></div>
+                    </div>
+                    <div class="card-info p-5 flex justify-between items-end flex-grow">
+                        <div class="card-text">
+                            <h3 class="movie-title text-xl font-bold text-white mb-1">Singularity Zero</h3>
+                            <p class="movie-meta text-xs text-gray-400 font-medium">Episode 1 &bull; Event Horizon Entry
+                                &bull; <span class="text-[#E23636]">52m left</span></p>
+                        </div>
+                        <button
+                            class="card-info-btn w-7 h-7 rounded-full border border-gray-500 flex items-center justify-center text-gray-400 group-hover:text-white group-hover:border-white transition-colors"
+                            aria-label="Info">
+                            <span class="text-xs font-serif italic">i</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="movie-card min-w-[85vw] sm:min-w-[320px] md:min-w-0 snap-center bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col group cursor-pointer border border-transparent hover:border-[#E23636] transition-all duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(226,54,54,0.15)]">
+                    <div class="card-thumbnail relative aspect-video md:aspect-auto md:h-48 w-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?w=800&q=80"
+                            alt="The Cold Protocol"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div
+                            class="card-badge absolute top-3 left-3 px-2 py-0.5 bg-[#0B0C10]/80 backdrop-blur-sm border border-[#45A29E]/50 rounded text-[10px] font-bold text-[#45A29E] tracking-wider uppercase z-10">
+                            Film
+                        </div>
+                        <div
+                            class="card-play-overlay absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div
+                                class="play-btn-circle w-12 h-12 rounded-full bg-[#E23636] flex items-center justify-center transform scale-75 group-hover:scale-100 transition-transform duration-300 shadow-[0_0_15px_rgba(226,54,54,0.5)]">
+                                <svg class="w-5 h-5 text-white ml-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M4 4l12 6-12 6z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-progress w-full h-1 flex relative z-10">
+                        <div class="progress-watched h-full bg-[#E23636]" style="width: 85%;"></div>
+                        <div class="progress-remaining h-full bg-[#45A29E]" style="width: 15%;"></div>
+                    </div>
+                    <div class="card-info p-5 flex justify-between items-end flex-grow">
+                        <div class="card-text">
+                            <h3 class="movie-title text-xl font-bold text-white mb-1">The Cold Protocol</h3>
+                            <p class="movie-meta text-xs text-gray-400 font-medium">Part III &bull; Extraction Phase
+                                &bull; <span class="text-[#E23636]">12m left</span></p>
+                        </div>
+                        <button
+                            class="card-info-btn w-7 h-7 rounded-full border border-gray-500 flex items-center justify-center text-gray-400 group-hover:text-white group-hover:border-white transition-colors"
+                            aria-label="Info">
+                            <span class="text-xs font-serif italic">i</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="films-section" class="top-ranked-section w-full px-8 md:px-16 lg:px-24 py-12">
+            <div class="section-header flex justify-between items-end mb-8">
+                <div class="section-title-wrap flex items-start gap-3">
+                    <div
+                        class="section-title-bar w-1.5 h-10 bg-gradient-to-b from-[#E23636] to-[#45A29E] rounded-full mt-1">
+                    </div>
+                    <div>
+                        <h2 class="section-title text-2xl md:text-3xl font-bold text-white tracking-tight">FlipPlay •
+                            Ranking Teratas</h2>
+                        <p class="section-subtitle text-xs md:text-sm text-gray-400 font-medium mt-1">
+                            film terbaik berdasarkan Ranking
+                        </p>
+                    </div>
+                </div>
+                <div class="slider-controls hidden sm:flex items-center gap-2">
+                    <button
+                        class="slider-btn-prev w-9 h-9 rounded-full bg-[#1a1f26] border border-slate-700/80 flex items-center justify-center text-gray-400 hover:text-white hover:border-slate-500 transition-colors"
+                        aria-label="Previous">
+                        <svg class="icon-arrow-left w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <button
+                        class="slider-btn-next w-9 h-9 rounded-full bg-[#1a1f26] border border-slate-700/80 flex items-center justify-center text-gray-400 hover:text-white hover:border-slate-500 transition-colors"
+                        aria-label="Next">
+                        <svg class="icon-arrow-right w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="ranked-cards-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4 lg:gap-6">
+                <!-- Rank #1 -->
+                <div
+                    class="ranked-movie-card bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col group cursor-pointer border border-transparent hover:border-[#E23636] transition-all duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(226,54,54,0.15)]">
+                    <div class="ranked-poster-wrap relative aspect-[2/3] w-full overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600&q=80"
+                            alt="Neon Ronin: 2099"
+                            class="poster-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div
+                            class="rank-badge-first absolute top-3 left-3 px-2.5 py-1 bg-[#E23636] rounded text-xs font-black text-white shadow-lg z-10">
+                            #1
+                        </div>
+                        <div
+                            class="format-badge absolute top-3 right-3 px-2 py-0.5 bg-[#0B0C10]/80 backdrop-blur-sm border border-[#45A29E]/50 rounded text-[10px] font-bold text-[#45A29E] tracking-wider uppercase z-10">
+                            4K HDR
+                        </div>
+                        <div
+                            class="poster-overlay absolute inset-0 bg-gradient-to-t from-[#1a1f26] via-transparent to-transparent opacity-60">
+                        </div>
+                    </div>
+                    <div class="ranked-card-info p-4 flex flex-col flex-grow justify-between">
+                        <div class="movie-meta-wrap">
+                            <h3
+                                class="movie-card-title text-base font-bold text-white mb-1 group-hover:text-red-400 transition-colors line-clamp-1">
+                                Neon Ronin: 2099</h3>
+                            <p class="movie-card-genre text-xs text-[#45A29E] font-medium tracking-wide">Cyberpunk •
+                                Action Noir</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rank #2 -->
+                <div
+                    class="ranked-movie-card bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col group cursor-pointer border border-transparent hover:border-[#E23636] transition-all duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(226,54,54,0.15)]">
+                    <div class="ranked-poster-wrap relative aspect-[2/3] w-full overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?w=600&q=80"
+                            alt="Orbital Eclipse"
+                            class="poster-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div
+                            class="rank-badge absolute top-3 left-3 px-2.5 py-1 bg-[#0B0C10]/80 backdrop-blur-sm border border-[#45A29E]/40 rounded text-xs font-bold text-white z-10">
+                            #2
+                        </div>
+                        <div
+                            class="format-badge absolute top-3 right-3 px-2 py-0.5 bg-[#0B0C10]/80 backdrop-blur-sm border border-[#45A29E]/50 rounded text-[10px] font-bold text-[#45A29E] tracking-wider uppercase z-10">
+                            IMAX
+                        </div>
+                        <div
+                            class="poster-overlay absolute inset-0 bg-gradient-to-t from-[#1a1f26] via-transparent to-transparent opacity-60">
+                        </div>
+                    </div>
+                    <div class="ranked-card-info p-4 flex flex-col flex-grow justify-between">
+                        <div class="movie-meta-wrap">
+                            <h3
+                                class="movie-card-title text-base font-bold text-white mb-1 group-hover:text-red-400 transition-colors line-clamp-1">
+                                Orbital Eclipse</h3>
+                            <p class="movie-card-genre text-xs text-[#45A29E] font-medium tracking-wide">Sci-Fi • Cosmic
+                                Thriller</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rank #3 -->
+                <div
+                    class="ranked-movie-card bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col group cursor-pointer border border-transparent hover:border-[#E23636] transition-all duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(226,54,54,0.15)]">
+                    <div class="ranked-poster-wrap relative aspect-[2/3] w-full overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1514565131-fce0801e5785?w=600&q=80"
+                            alt="Shadow Syndicate"
+                            class="poster-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div
+                            class="rank-badge absolute top-3 left-3 px-2.5 py-1 bg-[#0B0C10]/80 backdrop-blur-sm border border-[#45A29E]/40 rounded text-xs font-bold text-white z-10">
+                            #3
+                        </div>
+                        <div
+                            class="format-badge absolute top-3 right-3 px-2 py-0.5 bg-[#0B0C10]/80 backdrop-blur-sm border border-[#45A29E]/50 rounded text-[10px] font-bold text-[#45A29E] tracking-wider uppercase z-10">
+                            ATMOS
+                        </div>
+                        <div
+                            class="poster-overlay absolute inset-0 bg-gradient-to-t from-[#1a1f26] via-transparent to-transparent opacity-60">
+                        </div>
+                    </div>
+                    <div class="ranked-card-info p-4 flex flex-col flex-grow justify-between">
+                        <div class="movie-meta-wrap">
+                            <h3
+                                class="movie-card-title text-base font-bold text-white mb-1 group-hover:text-red-400 transition-colors line-clamp-1">
+                                Shadow Syndicate</h3>
+                            <p class="movie-card-genre text-xs text-[#45A29E] font-medium tracking-wide">Crime •
+                                Neo-Noir</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rank #4 -->
+                <div
+                    class="ranked-movie-card bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col group cursor-pointer border border-transparent hover:border-[#E23636] transition-all duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(226,54,54,0.15)]">
+                    <div class="ranked-poster-wrap relative aspect-[2/3] w-full overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&q=80"
+                            alt="The Deep Trench"
+                            class="poster-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div
+                            class="rank-badge absolute top-3 left-3 px-2.5 py-1 bg-[#0B0C10]/80 backdrop-blur-sm border border-[#45A29E]/40 rounded text-xs font-bold text-white z-10">
+                            #4
+                        </div>
+                        <div
+                            class="format-badge absolute top-3 right-3 px-2 py-0.5 bg-[#0B0C10]/80 backdrop-blur-sm border border-[#45A29E]/50 rounded text-[10px] font-bold text-[#45A29E] tracking-wider uppercase z-10">
+                            4K UHD
+                        </div>
+                        <div
+                            class="poster-overlay absolute inset-0 bg-gradient-to-t from-[#1a1f26] via-transparent to-transparent opacity-60">
+                        </div>
+                    </div>
+                    <div class="ranked-card-info p-4 flex flex-col flex-grow justify-between">
+                        <div class="movie-meta-wrap">
+                            <h3
+                                class="movie-card-title text-base font-bold text-white mb-1 group-hover:text-red-400 transition-colors line-clamp-1">
+                                The Deep Trench</h3>
+                            <p class="movie-card-genre text-xs text-[#45A29E] font-medium tracking-wide">Horror •
+                                Abyssal Mystery</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rank #5 -->
+                <div
+                    class="ranked-movie-card bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col group cursor-pointer border border-transparent hover:border-[#E23636] transition-all duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(226,54,54,0.15)]">
+                    <div class="ranked-poster-wrap relative aspect-[2/3] w-full overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=600&q=80"
+                            alt="Midnight Velocity"
+                            class="poster-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div
+                            class="rank-badge absolute top-3 left-3 px-2.5 py-1 bg-[#0B0C10]/80 backdrop-blur-sm border border-[#45A29E]/40 rounded text-xs font-bold text-white z-10">
+                            #5
+                        </div>
+                        <div
+                            class="format-badge absolute top-3 right-3 px-2 py-0.5 bg-[#0B0C10]/80 backdrop-blur-sm border border-[#45A29E]/50 rounded text-[10px] font-bold text-[#45A29E] tracking-wider uppercase z-10">
+                            VISION
+                        </div>
+                        <div
+                            class="poster-overlay absolute inset-0 bg-gradient-to-t from-[#1a1f26] via-transparent to-transparent opacity-60">
+                        </div>
+                    </div>
+                    <div class="ranked-card-info p-4 flex flex-col flex-grow justify-between">
+                        <div class="movie-meta-wrap">
+                            <h3
+                                class="movie-card-title text-base font-bold text-white mb-1 group-hover:text-red-400 transition-colors line-clamp-1">
+                                Midnight Velocity</h3>
+                            <p class="movie-card-genre text-xs text-[#45A29E] font-medium tracking-wide">Action • High
+                                Octane</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="popular-section" class="trending-section w-full px-8 md:px-16 lg:px-24 py-12">
+            <div class="section-header flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div class="section-title-wrap flex items-start gap-3">
+                    <div
+                        class="section-title-bar w-1.5 h-10 bg-gradient-to-b from-[#E23636] to-[#45A29E] rounded-full mt-1">
+                    </div>
+                    <div class="section-title-text">
+                        <h2 class="section-title text-2xl md:text-3xl font-bold text-white tracking-tight">Trending
+                            di Indonesia & Global</h2>
+                        <p class="section-subtitle text-xs md:text-sm text-gray-400 font-medium mt-1">
+                            Film dan serial yang sedang populer di kalangan penonton FlipPlay
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trending-grid flex md:grid md:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-8 overflow-x-auto md:overflow-visible pb-4 md:pb-0 scrollbar-hide snap-x snap-mandatory -mx-8 px-8 md:mx-0 md:px-0">
+                <!-- Card 1 -->
+                <div
+                    class="trending-card min-w-[85vw] sm:min-w-[340px] md:min-w-0 snap-center bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col group cursor-pointer border border-transparent hover:border-[#E23636] transition-all duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(226,54,54,0.15)]">
+                    <div class="trending-thumbnail-wrap relative aspect-video w-full overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=800&q=80"
+                            alt="Sunda Breach Protocol"
+                            class="trending-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div
+                            class="trending-badge absolute top-4 left-4 px-3 py-1 bg-[#0B0C10]/80 backdrop-blur-sm border border-[#45A29E]/50 rounded text-xs font-bold text-[#45A29E] z-10">
+                            #1 in Indonesia Today
+                        </div>
+                        <div
+                            class="duration-badge absolute bottom-3 right-3 px-2 py-1 bg-black/70 backdrop-blur-md rounded text-[10px] font-bold text-white z-10">
+                            2h 18m
+                        </div>
+                        <div
+                            class="trending-play-overlay absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
+                            <div
+                                class="play-btn-circle w-14 h-14 rounded-full bg-[#E23636] flex items-center justify-center transform scale-75 group-hover:scale-100 transition-transform duration-300 shadow-[0_0_15px_rgba(226,54,54,0.5)]">
+                                <svg class="w-6 h-6 text-white ml-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M4 4l12 6-12 6z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="trending-card-body p-5 flex justify-between items-start gap-4">
+                        <div class="trending-meta-left">
+                            <h3
+                                class="trending-title text-xl font-bold text-white mb-1 group-hover:text-[#E23636] transition-colors">
+                                Sunda Breach Protocol</h3>
+                            <p class="trending-desc text-xs text-gray-400 font-medium">Action / Thriller <span
+                                    class="mx-1">&bull;</span> <span class="text-[#45A29E]">Dolby Atmos</span></p>
+                        </div>
+                        <button
+                            class="bookmark-btn flex-shrink-0 w-9 h-9 rounded-lg border border-slate-700 bg-slate-800/50 flex items-center justify-center text-gray-400 hover:text-white hover:border-[#45A29E] transition-colors"
+                            aria-label="Save">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="trending-card min-w-[85vw] sm:min-w-[340px] md:min-w-0 snap-center bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col group cursor-pointer border border-transparent hover:border-[#E23636] transition-all duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(226,54,54,0.15)]">
+                    <div class="trending-thumbnail-wrap relative aspect-video w-full overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&q=80"
+                            alt="Dewata Cyber Grid"
+                            class="trending-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div
+                            class="trending-badge absolute top-4 left-4 px-3 py-1 bg-[#0B0C10]/80 backdrop-blur-sm border border-[#45A29E]/50 rounded text-xs font-bold text-[#45A29E] z-10">
+                            #2 Worldwide
+                        </div>
+                        <div
+                            class="duration-badge absolute bottom-3 right-3 px-2 py-1 bg-black/70 backdrop-blur-md rounded text-[10px] font-bold text-white z-10">
+                            1h 54m
+                        </div>
+                        <div
+                            class="trending-play-overlay absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
+                            <div
+                                class="play-btn-circle w-14 h-14 rounded-full bg-[#E23636] flex items-center justify-center transform scale-75 group-hover:scale-100 transition-transform duration-300 shadow-[0_0_15px_rgba(226,54,54,0.5)]">
+                                <svg class="w-6 h-6 text-white ml-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M4 4l12 6-12 6z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="trending-card-body p-5 flex justify-between items-start gap-4">
+                        <div class="trending-meta-left">
+                            <h3
+                                class="trending-title text-xl font-bold text-white mb-1 group-hover:text-[#E23636] transition-colors">
+                                Dewata Cyber Grid</h3>
+                            <p class="trending-desc text-xs text-gray-400 font-medium">Sci-Fi / Mystery <span
+                                    class="mx-1">&bull;</span> <span class="text-[#45A29E]">4K 120 FPS</span></p>
+                        </div>
+                        <button
+                            class="bookmark-btn flex-shrink-0 w-9 h-9 rounded-lg border border-slate-700 bg-slate-800/50 flex items-center justify-center text-gray-400 hover:text-white hover:border-[#45A29E] transition-colors"
+                            aria-label="Save">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="trending-card min-w-[85vw] sm:min-w-[340px] md:min-w-0 snap-center bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col group cursor-pointer border border-transparent hover:border-[#E23636] transition-all duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(226,54,54,0.15)]">
+                    <div class="trending-thumbnail-wrap relative aspect-video w-full overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80"
+                            alt="Midnight Line: Shinjuku"
+                            class="trending-image w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div
+                            class="trending-badge absolute top-4 left-4 px-3 py-1 bg-[#0B0C10]/80 backdrop-blur-sm border border-[#45A29E]/50 rounded text-xs font-bold text-[#45A29E] z-10">
+                            Critically Acclaimed
+                        </div>
+                        <div
+                            class="duration-badge absolute bottom-3 right-3 px-2 py-1 bg-black/70 backdrop-blur-md rounded text-[10px] font-bold text-white z-10">
+                            2h 05m
+                        </div>
+                        <div
+                            class="trending-play-overlay absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
+                            <div
+                                class="play-btn-circle w-14 h-14 rounded-full bg-[#E23636] flex items-center justify-center transform scale-75 group-hover:scale-100 transition-transform duration-300 shadow-[0_0_15px_rgba(226,54,54,0.5)]">
+                                <svg class="w-6 h-6 text-white ml-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M4 4l12 6-12 6z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="trending-card-body p-5 flex justify-between items-start gap-4">
+                        <div class="trending-meta-left">
+                            <h3
+                                class="trending-title text-xl font-bold text-[#E23636] mb-1 group-hover:text-red-400 transition-colors">
+                                Midnight Line: Shinjuku</h3>
+                            <p class="trending-desc text-xs text-gray-400 font-medium">Crime / Drama <span
+                                    class="mx-1">&bull;</span> <span class="text-[#45A29E]">HDR10+</span></p>
+                        </div>
+                        <button
+                            class="bookmark-btn flex-shrink-0 w-9 h-9 rounded-lg border border-slate-700 bg-slate-800/50 flex items-center justify-center text-gray-400 hover:text-white hover:border-[#45A29E] transition-colors"
+                            aria-label="Save">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact-section" class="vip-section w-full px-8 md:px-16 lg:px-24 py-16 mb-12">
+            <div class="vip-grid-container grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 xl:gap-12 items-center">
+
+                <div class="vip-info-col flex flex-col justify-center">
+                    <div
+                        class="vip-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#45A29E]/30 bg-[#45A29E]/10 w-max mb-6 shadow-[0_0_15px_rgba(69,162,158,0.15)]">
+                        <span class="vip-badge-text text-xs font-bold text-[#45A29E] tracking-wide">FlipPlay Akses
+                            Premium</span>
+                    </div>
+
+                    <h2
+                        class="vip-heading text-4xl md:text-5xl xl:text-6xl font-black text-white tracking-tight mb-4 leading-tight">
+                        Bergabung ke FlipPlay <br /><span
+                            class="vip-heading-highlight text-transparent bg-clip-text bg-gradient-to-r from-[#E23636] to-[#45A29E]">Sekarang</span>
+                    </h2>
+
+                    <p
+                        class="vip-description text-base md:text-lg text-gray-400 font-light leading-relaxed mb-10 max-w-lg">
+                        Tingkatkan pengalaman sinematikmu. Dapatkan akses awal, request film favoritmu, dan nikmati
+                        streaming 4K tanpa batas.
+                    </p>
+
+                    <ul class="vip-perks-list space-y-6">
+                        <li class="vip-perk-item flex gap-4 items-start">
+                            <div
+                                class="vip-perk-icon-wrap w-12 h-12 rounded-xl bg-red-950/40 border border-red-900/50 flex items-center justify-center flex-shrink-0 mt-1 shadow-inner">
+                                <span class="vip-perk-emoji text-xl">🎬</span>
+                            </div>
+                            <div class="vip-perk-text-wrap">
+                                <h3 class="vip-perk-title text-base font-bold text-white mb-1">Early Access Premieres
+                                </h3>
+                                <p class="vip-perk-desc text-sm text-gray-400 leading-relaxed">Tonton rilis layar lebar
+                                    3 hari lebih awal sebelum pengguna lain.</p>
+                            </div>
+                        </li>
+                        <li class="vip-perk-item flex gap-4 items-start">
+                            <div
+                                class="vip-perk-icon-wrap w-12 h-12 rounded-xl bg-red-950/40 border border-red-900/50 flex items-center justify-center flex-shrink-0 mt-1 shadow-inner">
+                                <span class="vip-perk-emoji text-xl">🍿</span>
+                            </div>
+                            <div class="vip-perk-text-wrap">
+                                <h3 class="vip-perk-title text-base font-bold text-white mb-1">Request Movie Titles</h3>
+                                <p class="vip-perk-desc text-sm text-gray-400 leading-relaxed">Request judul film
+                                    spesifik yang ingin ditonton langsung ke tim konten kami.</p>
+                            </div>
+                        </li>
+                        <li class="vip-perk-item flex gap-4 items-start">
+                            <div
+                                class="vip-perk-icon-wrap w-12 h-12 rounded-xl bg-teal-950/40 border border-teal-900/50 flex items-center justify-center flex-shrink-0 mt-1 shadow-inner">
+                                <span class="vip-perk-emoji text-xl">✨</span>
+                            </div>
+                            <div class="vip-perk-text-wrap">
+                                <h3 class="vip-perk-title text-base font-bold text-white mb-1">Ultra-HD & Ad-Free</h3>
+                                <p class="vip-perk-desc text-sm text-gray-400 leading-relaxed">Akses eksklusif ke server
+                                    VIP untuk resolusi 4K tanpa kompresi.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+
+                <div
+                    class="vip-form-col bg-[#1a1f26] border border-slate-800 rounded-3xl p-6 md:p-10 shadow-2xl relative overflow-hidden group hover:border-[#E23636]/30 transition-all duration-500">
+                    <div
+                        class="vip-form-glow absolute -top-32 -right-32 w-64 h-64 bg-[#E23636] opacity-10 rounded-full blur-[80px] group-hover:opacity-20 transition-opacity duration-700">
+                    </div>
+
+                    <form class="vip-form flex flex-col gap-6 relative z-10">
+                        <div class="form-row grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="form-group flex flex-col gap-2.5">
+                                <label class="form-label text-xs font-bold tracking-widest uppercase text-gray-400">Nama
+                                    Kamu</label>
+                                <input type="text" placeholder="Nama Kamu"
+                                    class="form-input bg-slate-900/80 border border-slate-700 rounded-xl px-5 py-3.5 text-white text-sm focus:outline-none focus:border-[#45A29E] focus:ring-1 focus:ring-[#45A29E] transition-all placeholder-slate-600">
+                            </div>
+                            <div class="form-group flex flex-col gap-2.5">
+                                <label
+                                    class="form-label text-xs font-bold tracking-widest uppercase text-gray-400">Alamat
+                                    Email Kamu</label>
+                                <input type="email" placeholder="namaemailkamu@example.com"
+                                    class="form-input bg-slate-900/80 border border-slate-700 rounded-xl px-5 py-3.5 text-white text-sm focus:outline-none focus:border-[#45A29E] focus:ring-1 focus:ring-[#45A29E] transition-all placeholder-slate-600">
+                            </div>
+                        </div>
+
+                        <div class="form-group flex flex-col gap-2.5">
+                            <label class="form-label text-xs font-bold tracking-widest uppercase text-gray-400">Pilih
+                                Layanan</label>
+                            <div class="form-select-wrap relative">
+                                <select
+                                    class="form-select appearance-none bg-slate-900/80 border border-slate-700 rounded-xl px-5 py-3.5 w-full text-white text-sm focus:outline-none focus:border-[#45A29E] focus:ring-1 focus:ring-[#45A29E] transition-all cursor-pointer">
+                                    <option>Registrasi Akun</option>
+                                    <option>Request Film/Series</option>
+                                    <option>Lapor Gangguan</option>
+                                </select>
+                                <div
+                                    class="form-select-icon pointer-events-none absolute inset-y-0 right-0 flex items-center px-5 text-gray-400">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group flex flex-col gap-2.5">
+                            <label class="form-label text-xs font-bold tracking-widest uppercase text-gray-400">Pesan
+                                Kamu</label>
+                            <textarea rows="4"
+                                placeholder="Ceritakan film apa yang ingin kamu tonton, atau pertanyaan seputar FlipPlay premium"
+                                class="form-textarea bg-slate-900/80 border border-slate-700 rounded-xl px-5 py-3.5 text-white text-sm focus:outline-none focus:border-[#45A29E] focus:ring-1 focus:ring-[#45A29E] transition-all placeholder-slate-600 resize-none"></textarea>
+                        </div>
+
+                        <div class="form-checkbox-group flex items-start gap-4 mt-2 mb-2 cursor-pointer group/check">
+                            <div class="form-checkbox-wrap flex items-center h-5 mt-0.5">
+                                <input type="checkbox" checked
+                                    class="form-checkbox w-5 h-5 rounded border-slate-600 text-[#E23636] focus:ring-[#E23636] focus:ring-offset-slate-900 bg-slate-900 cursor-pointer accent-[#E23636]">
+                            </div>
+                            <div class="form-checkbox-label">
+                                <p
+                                    class="text-sm text-gray-400 leading-relaxed group-hover/check:text-gray-300 transition-colors">
+                                    Kirimkan saya rekomendasi film mingguan dan notifikasi rilis terbaru eksklusif via
+                                    email.</p>
+                            </div>
+                        </div>
+
+                        <button type="button"
+                            class="form-submit-btn w-full py-4 rounded-xl bg-gradient-to-b from-[#E23636] to-[#b01e1e] hover:from-[#f54242] hover:to-[#c42525] text-white font-bold text-base transition-all duration-300 shadow-[0_0_20px_rgba(226,54,54,0.3)] hover:shadow-[0_0_30px_rgba(226,54,54,0.5)] border border-[#E23636]/50 flex items-center justify-center gap-3 group/btn">
+                            Kirim pesan dan bergabung sekarang
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-section bg-slate-950 border-t border-slate-800 pt-16 pb-8">
+        <div class="footer-container w-full px-8 md:px-16 lg:px-24">
+
+            <div class="footer-top flex flex-col lg:flex-row gap-12 lg:gap-16 mb-12">
+
+                <div class="footer-brand flex flex-col gap-5 lg:max-w-[260px] flex-shrink-0">
+                    <a href="#" class="brand-logo text-3xl font-black tracking-tight text-white w-max">
+                        Flip<span class="text-[#E23636]">Play</span>
+                    </a>
+                    <p class="footer-tagline text-sm text-gray-400 leading-relaxed">
+                        Platform streaming premium untuk pengalaman sinematik tanpa batas. Tonton blockbuster aksi
+                        favoritmu dalam kualitas Ultra-HD.
+                    </p>
+                    <div class="footer-socials flex items-center gap-3">
+                        <a href="#"
+                            class="social-link w-9 h-9 rounded-full bg-[#1a1f26] border border-slate-800 flex items-center justify-center text-gray-400 hover:text-white hover:border-[#45A29E] transition-all"
+                            aria-label="Twitter">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="social-link w-9 h-9 rounded-full bg-[#1a1f26] border border-slate-800 flex items-center justify-center text-gray-400 hover:text-white hover:border-[#45A29E] transition-all"
+                            aria-label="Instagram">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="social-link w-9 h-9 rounded-full bg-[#1a1f26] border border-slate-800 flex items-center justify-center text-gray-400 hover:text-white hover:border-[#45A29E] transition-all"
+                            aria-label="YouTube">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-links-row flex flex-row flex-wrap gap-10 lg:gap-14 flex-1">
+
+                    <div class="footer-col flex flex-col gap-4 min-w-[110px]">
+                        <h4 class="footer-col-title text-xs font-bold text-white tracking-widest uppercase">Jelajahi
+                        </h4>
+                        <ul class="footer-list flex flex-col gap-3">
+                            <li><a href="#"
+                                    class="footer-link text-sm text-gray-400 hover:text-[#E23636] transition-colors">Beranda</a>
+                            </li>
+                            <li><a href="#"
+                                    class="footer-link text-sm text-gray-400 hover:text-[#E23636] transition-colors">Originals</a>
+                            </li>
+                            <li><a href="#"
+                                    class="footer-link text-sm text-gray-400 hover:text-[#E23636] transition-colors">Trending
+                                    Hari Ini</a></li>
+                            <li><a href="#"
+                                    class="footer-link text-sm text-gray-400 hover:text-[#E23636] transition-colors">Film
+                                    Aksi</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col flex flex-col gap-4 min-w-[130px]">
+                        <h4 class="footer-col-title text-xs font-bold text-white tracking-widest uppercase">Layanan</h4>
+                        <ul class="footer-list flex flex-col gap-3">
+                            <li><a href="#"
+                                    class="footer-link text-sm text-[#E23636] font-semibold hover:text-[#f54242] transition-colors">Akun
+                                    & VIP Premium</a></li>
+                            <li><a href="#"
+                                    class="footer-link text-sm text-gray-400 hover:text-[#E23636] transition-colors">Pusat
+                                    Bantuan</a></li>
+                            <li><a href="#"
+                                    class="footer-link text-sm text-gray-400 hover:text-[#E23636] transition-colors">Perangkat
+                                    Televisi</a></li>
+                            <li><a href="#"
+                                    class="footer-link text-sm text-gray-400 hover:text-[#E23636] transition-colors">Diagnostik
+                                    Sistem</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col flex flex-col gap-4 min-w-[130px]">
+                        <h4 class="footer-col-title text-xs font-bold text-white tracking-widest uppercase">Legalitas
+                        </h4>
+                        <ul class="footer-list flex flex-col gap-3">
+                            <li><a href="#"
+                                    class="footer-link text-sm text-gray-400 hover:text-[#E23636] transition-colors">Privasi
+                                    & Ketentuan</a></li>
+                            <li><a href="#"
+                                    class="footer-link text-sm text-gray-400 hover:text-[#E23636] transition-colors">Preferensi
+                                    Cookie</a></li>
+                            <li><a href="#"
+                                    class="footer-link text-sm text-gray-400 hover:text-[#E23636] transition-colors">Informasi
+                                    Rating</a></li>
+                            <li><a href="#"
+                                    class="footer-link text-sm text-gray-400 hover:text-[#E23636] transition-colors">Kontak
+                                    Korporat</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col flex flex-col gap-4 min-w-[160px]">
+                        <h4 class="footer-col-title text-xs font-bold text-white tracking-widest uppercase">Bahasa &
+                            Region</h4>
+                        <div class="footer-locale-wrap relative">
+                            <select
+                                class="footer-locale-select appearance-none bg-[#1a1f26] border border-slate-700 hover:border-[#45A29E] rounded-lg px-4 py-2.5 w-full text-white text-sm focus:outline-none focus:border-[#45A29E] focus:ring-1 focus:ring-[#45A29E] transition-all cursor-pointer pr-10">
+                                <option>🌐 Indonesia (ID)</option>
+                                <option>🌐 English (EN)</option>
+                            </select>
+                            <div
+                                class="footer-locale-chevron pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="footer-server-status text-xs font-mono text-[#45A29E] tracking-wider">Server Node:
+                            JKT-SG-10Gbps</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div
+                class="footer-bottom border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="footer-copyright text-xs text-gray-500">
+                    &copy; 2026 FlipPlay Streaming. All rights reserved. Dibangun untuk pengalaman sinematik.
+                </p>
+                <div class="footer-bottom-links flex items-center gap-6">
+                    <a href="#"
+                        class="footer-bottom-link text-xs text-gray-500 hover:text-white transition-colors">Syarat
+                        Penggunaan</a>
+                    <a href="#"
+                        class="footer-bottom-link text-xs text-gray-500 hover:text-white transition-colors">Kebijakan
+                        Privasi</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
