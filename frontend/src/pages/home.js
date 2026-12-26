@@ -186,7 +186,7 @@ async function fetchCatalog(keyword = '') {
         if (!keyword) renderHighlights();
     } catch {
         if (current !== requestNo) return;
-        setStatus(catalogStatus, 'Gagal memuat data. Periksa backend atau konfigurasi CORS.', 'error');
+        setStatus(catalogStatus, 'gagal memuat', 'error');
     }
 }
 

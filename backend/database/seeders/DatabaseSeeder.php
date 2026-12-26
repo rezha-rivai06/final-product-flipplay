@@ -11,10 +11,11 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        $this->call([
-            UserSeeder::class,
-            CreatorSeeder::class,
-            MediaSeeder::class,
-        ]);
+        // Akun dan media contoh hanya dipakai oleh automated test.
+        $seeders = app()->environment('testing')
+            ? [UserSeeder::class, CreatorSeeder::class, MediaSeeder::class]
+            : [CatalogSeeder::class];
+
+        $this->call($seeders);
     }
 }
