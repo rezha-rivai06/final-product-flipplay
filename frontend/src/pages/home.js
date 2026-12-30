@@ -1,14 +1,15 @@
+import { mediaCard } from '../components/mediaCard.js';
 import { apiRequest } from '../services/api.js';
 import { renderNavbar, setStatus, syncCurrentUser } from '../utils/dom.js';
+import { escapeHtml } from '../utils/html.js';
 
 const searchInput = document.querySelector('#search-input');
 const catalogStatus = document.querySelector('#catalog-status');
 const catalogCount = document.querySelector('#catalog-count');
-const mediaGrid = document.querySelector('#media-grid');
+const genrePills = document.querySelector('#genre-pills');
 
 const collectionStatus = document.querySelector('#collection-status');
 const collectionCount = document.querySelector('#collection-count');
-const collectionGrid = document.querySelector('#collection-grid');
 
 let activeUser = null;
 let collectionIds = new Set();
@@ -16,167 +17,76 @@ let catalog = [];
 let activeGenre = 'Semua';
 let requestNo = 0;
 
-function formatMediaSpecs(media) {
-    if (media.type === 'movie') {
-        const parts = [];
-        if (media.director) parts.push(`Sutradara: ${media.director}`);
-        if (media.duration_minutes) parts.push(`${media.duration_minutes} menit`);
-        return parts.join(' | ');
-    }
+// ---------- Render ----------
 
-    const parts = [];
-    if (media.studio) parts.push(`Studio: ${media.studio}`);
-    if (media.total_episodes) parts.push(`${media.total_episodes} episode`);
-    return parts.join(' | ');
+function renderCards(selector, items, isCollection = false) {
+    document.querySelector(selector).innerHTML = items
+        .map((media) =>
+            mediaCard(media, {
+                isLoggedIn: Boolean(activeUser),
+                isSaved: isCollection || collectionIds.has(media.id),
+            }),
+        )
+        .join('');
 }
 
-function createMediaCard(media, mode = 'catalog') {
-    const card = document.createElement('article');
-    card.className =
-        'bg-[#1a1f26] rounded-xl overflow-hidden flex flex-col border border-transparent hover:border-[#E23636] transition-all shadow-lg';
-
-    const coverWrap = document.createElement('div');
-    coverWrap.className =
-        'aspect-[2/3] w-full bg-slate-900 flex items-center justify-center overflow-hidden';
-
-    if (media.file_url) {
-        const img = document.createElement('img');
-        img.className = 'w-full h-full object-cover';
-        img.src = media.file_url;
-        img.alt = media.title;
-        coverWrap.appendChild(img);
-    } else {
-        const placeholder = document.createElement('span');
-        placeholder.className = 'text-gray-500 uppercase';
-        placeholder.textContent = media.type || 'Media';
-        coverWrap.appendChild(placeholder);
-    }
-
-    const body = document.createElement('div');
-    body.className = 'p-4 flex flex-col gap-1 flex-grow';
-
-    const eyebrow = document.createElement('div');
-    eyebrow.className = 'flex justify-between text-[10px] uppercase text-gray-400';
-
-    const typeLabel = document.createElement('span');
-    typeLabel.textContent = `${media.type} | ${media.release_year}`;
-
-    const ratingLabel = document.createElement('span');
-    ratingLabel.textContent = `Rating ${media.rating}`;
-
-    eyebrow.append(typeLabel, ratingLabel);
-
-    const titleEl = document.createElement('h3');
-    titleEl.className = 'text-base font-bold text-white line-clamp-1';
-    titleEl.textContent = media.title;
-
-    const genreEl = document.createElement('p');
-    genreEl.className = 'text-xs text-[#45A29E]';
-    genreEl.textContent = media.genre;
-
-    const specsEl = document.createElement('p');
-    specsEl.className = 'text-xs text-gray-400';
-    specsEl.textContent = formatMediaSpecs(media);
-
-    body.append(eyebrow, titleEl, genreEl, specsEl);
-
-    if (media.creator?.name) {
-        const creatorEl = document.createElement('p');
-        creatorEl.className = 'text-xs text-gray-400';
-        creatorEl.textContent = `Creator: ${media.creator.name}`;
-        body.appendChild(creatorEl);
-    }
-
-    const actions = document.createElement('div');
-    actions.className = 'mt-auto pt-2 flex flex-wrap items-center gap-2';
-
-    if (activeUser) {
-        const isSaved = mode === 'collection' || collectionIds.has(media.id);
-        const actionBtn = document.createElement('button');
-        actionBtn.type = 'button';
-        actionBtn.className = isSaved ? 'btn-danger btn-sm' : 'btn-primary btn-sm';
-        actionBtn.textContent = isSaved ? 'Hapus dari Daftar' : '+ Daftar Saya';
-        actionBtn.addEventListener('click', () => {
-            if (isSaved) {
-                removeFromCollection(media.id, actionBtn);
-            } else {
-                addToCollection(media.id, actionBtn);
-            }
-        });
-        actions.appendChild(actionBtn);
-    }
-
-    if (media.file_url) {
-        const fileLink = document.createElement('a');
-        fileLink.className = 'text-xs text-gray-400 underline';
-        fileLink.href = media.file_url;
-        fileLink.target = '_blank';
-        fileLink.rel = 'noopener noreferrer';
-        fileLink.textContent = 'Buka Cover';
-        actions.appendChild(fileLink);
-    }
-
-    if (actions.childNodes.length > 0) {
-        body.appendChild(actions);
-    }
-
-    card.append(coverWrap, body);
-    return card;
-}
-
-function fill(selector, items) {
-    document.querySelector(selector).replaceChildren(...items.map((item) => createMediaCard(item)));
-}
-
-function genresOf(item) {
-    return (item.genre ?? '')
+function genresOf(media) {
+    return (media.genre ?? '')
         .split(',')
         .map((genre) => genre.trim())
         .filter(Boolean);
 }
 
-function renderCatalog() {
+function renderGenrePills() {
     const genres = ['Semua', ...new Set(catalog.flatMap(genresOf))];
     if (!genres.includes(activeGenre)) activeGenre = 'Semua';
-    document.querySelector('#genre-pills').replaceChildren(
-        ...genres.map((genre) => {
-            const pill = document.createElement('button');
-            pill.type = 'button';
-            pill.textContent = genre;
-            pill.className =
-                genre === activeGenre ? 'btn-primary shrink-0' : 'btn-secondary shrink-0';
-            pill.addEventListener('click', () => {
-                activeGenre = genre;
-                renderCatalog();
-            });
-            return pill;
-        }),
-    );
+
+    genrePills.innerHTML = genres
+        .map((genre) => {
+            const style = genre === activeGenre ? 'btn-primary' : 'btn-secondary';
+            return `<button type="button" class="${style} shrink-0" data-genre="${escapeHtml(genre)}">${escapeHtml(genre)}</button>`;
+        })
+        .join('');
+}
+
+function renderCatalog() {
+    renderGenrePills();
 
     const items = catalog.filter(
-        (item) => activeGenre === 'Semua' || genresOf(item).includes(activeGenre),
+        (media) => activeGenre === 'Semua' || genresOf(media).includes(activeGenre),
     );
     catalogCount.textContent = `${items.length} media`;
     setStatus(catalogStatus, items.length ? '' : 'Tidak ada film yang ditemukan.');
-    fill('#media-grid', items);
+    renderCards('#media-grid', items);
 }
 
+function renderHero(media) {
+    if (!media) return;
+
+    document.querySelector('#hero-title').textContent = media.title;
+    document.querySelector('#hero-rating').textContent = `★ Rating ${media.rating}`;
+    document.querySelector('#hero-director').textContent =
+        media.director || media.studio || media.genre;
+
+    if (media.file_url) {
+        document.querySelector('#hero-bg').style.backgroundImage =
+            `url("${encodeURI(media.file_url)}")`;
+    }
+}
+
+/** Hero, ranking, dan rilis terbaru memakai data katalog yang sama (tanpa fetch ulang). */
 function renderHighlights() {
     const ranked = [...catalog].sort((a, b) => b.rating - a.rating);
-    fill('#ranked-grid', ranked.slice(0, 5));
-    fill('#latest-grid', [...catalog].sort((a, b) => b.release_year - a.release_year).slice(0, 5));
+    const latest = [...catalog].sort((a, b) => b.release_year - a.release_year);
 
-    const top = ranked[0];
-    if (!top) return;
-    document.querySelector('#hero-title').textContent = top.title;
-    document.querySelector('#hero-rating').textContent = `★ Rating ${top.rating}`;
-    document.querySelector('#hero-director').textContent = top.director || top.studio || top.genre;
-    if (top.file_url)
-        document.querySelector('#hero-bg').style.backgroundImage =
-            `url("${encodeURI(top.file_url)}")`;
+    renderHero(ranked[0]);
+    renderCards('#ranked-grid', ranked.slice(0, 5));
+    renderCards('#latest-grid', latest.slice(0, 5));
 }
 
-async function fetchCatalog(keyword = '') {
+// ---------- Fetch ----------
+
+async function loadCatalog(keyword = '') {
     const current = ++requestNo;
     setStatus(catalogStatus, 'Memuat katalog FlipPlay...');
 
@@ -205,7 +115,7 @@ async function fetchCatalog(keyword = '') {
     }
 }
 
-async function fetchUserCollection() {
+async function loadCollection() {
     if (!activeUser) {
         setStatus(collectionStatus, 'Masuk untuk melihat Daftar Saya.');
         return;
@@ -226,35 +136,21 @@ async function fetchUserCollection() {
             return;
         }
 
-        const savedItems = result.data?.data?.media ?? [];
-        collectionIds = new Set(savedItems.map((item) => item.id));
-        collectionGrid.replaceChildren();
-        collectionCount.textContent = `${savedItems.length} media`;
-
-        if (savedItems.length === 0) {
-            setStatus(collectionStatus, 'Daftar koleksi Anda masih kosong.');
-            return;
-        }
-
-        setStatus(collectionStatus, '');
-        const fragment = document.createDocumentFragment();
-        savedItems.forEach((item) => fragment.appendChild(createMediaCard(item, 'collection')));
-        collectionGrid.appendChild(fragment);
+        const items = result.data?.data?.media ?? [];
+        collectionIds = new Set(items.map((media) => media.id));
+        collectionCount.textContent = `${items.length} media`;
+        renderCards('#collection-grid', items, true);
+        setStatus(collectionStatus, items.length ? '' : 'Daftar koleksi Anda masih kosong.');
     } catch {
         setStatus(collectionStatus, 'Gagal terhubung ke server saat memuat koleksi.', 'error');
     }
 }
 
-async function addToCollection(mediaId, buttonEl) {
-    buttonEl.disabled = true;
-    buttonEl.textContent = 'Menyimpan...';
+async function updateCollection({ button, path, options, statusElement, failMessage }) {
+    button.disabled = true;
 
     try {
-        const result = await apiRequest(`/users/${activeUser.id}/collection`, {
-            method: 'POST',
-            auth: true,
-            body: { media_id: mediaId },
-        });
+        const result = await apiRequest(path, { ...options, auth: true });
 
         if (result.status === 401) {
             window.location.href = '/login.html';
@@ -262,65 +158,75 @@ async function addToCollection(mediaId, buttonEl) {
         }
 
         if (!result.ok) {
-            setStatus(
-                catalogStatus,
-                result.data?.message || 'Gagal menambahkan ke daftar.',
-                'error',
-            );
+            setStatus(statusElement, result.data?.message || failMessage, 'error');
             return;
         }
 
-        await fetchUserCollection();
+        await loadCollection();
         renderCatalog();
         renderHighlights();
     } catch {
-        setStatus(catalogStatus, 'Gagal terhubung ke server.', 'error');
+        setStatus(statusElement, 'Gagal terhubung ke server.', 'error');
     } finally {
-        buttonEl.disabled = false;
+        button.disabled = false;
     }
 }
 
-async function removeFromCollection(mediaId, buttonEl) {
-    buttonEl.disabled = true;
-    buttonEl.textContent = 'Menghapus...';
+function addToCollection(mediaId, button) {
+    button.textContent = 'Menyimpan...';
 
-    try {
-        const result = await apiRequest(`/users/${activeUser.id}/collection/${mediaId}`, {
-            method: 'DELETE',
-            auth: true,
-        });
+    return updateCollection({
+        button,
+        path: `/users/${activeUser.id}/collection`,
+        options: { method: 'POST', body: { media_id: mediaId } },
+        statusElement: catalogStatus,
+        failMessage: 'Gagal menambahkan ke daftar.',
+    });
+}
 
-        if (result.status === 401) {
-            window.location.href = '/login.html';
-            return;
-        }
+function removeFromCollection(mediaId, button) {
+    button.textContent = 'Menghapus...';
 
-        if (!result.ok) {
-            setStatus(
-                collectionStatus,
-                result.data?.message || 'Gagal menghapus dari koleksi.',
-                'error',
-            );
-            return;
-        }
+    return updateCollection({
+        button,
+        path: `/users/${activeUser.id}/collection/${mediaId}`,
+        options: { method: 'DELETE' },
+        statusElement: collectionStatus,
+        failMessage: 'Gagal menghapus dari koleksi.',
+    });
+}
 
-        await fetchUserCollection();
+// ---------- Event ----------
+
+function handleCardClick(event) {
+    const button = event.target.closest('[data-action]');
+    if (!button) return;
+
+    const change = button.dataset.action === 'add' ? addToCollection : removeFromCollection;
+    change(Number(button.dataset.id), button);
+}
+
+function bindCatalogEvents() {
+    ['#media-grid', '#ranked-grid', '#latest-grid', '#collection-grid'].forEach((selector) => {
+        document.querySelector(selector).addEventListener('click', handleCardClick);
+    });
+
+    genrePills.addEventListener('click', (event) => {
+        const pill = event.target.closest('[data-genre]');
+        if (!pill) return;
+
+        activeGenre = pill.dataset.genre;
         renderCatalog();
-        renderHighlights();
-    } catch {
-        setStatus(collectionStatus, 'Gagal terhubung ke server.', 'error');
-    } finally {
-        buttonEl.disabled = false;
-    }
+    });
+
+    let searchTimer;
+    searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => loadCatalog(searchInput.value.trim()), 350);
+    });
 }
 
-let searchTimer;
-searchInput.addEventListener('input', () => {
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => fetchCatalog(searchInput.value.trim()), 350);
-});
-
-function bindUi() {
+function bindNavigation() {
     const drawer = document.querySelector('#mobile-menu');
     const toggle = (open) => drawer.classList.toggle('-translate-x-full', !open);
     document.querySelector('#hamburger-btn').addEventListener('click', () => toggle(true));
@@ -358,13 +264,14 @@ function addCreatorLink() {
     });
 }
 
-async function initializeHome() {
-    bindUi();
+async function init() {
+    bindNavigation();
+    bindCatalogEvents();
     activeUser = await syncCurrentUser();
     renderNavbar(activeUser, 'home');
     addCreatorLink();
-    await fetchUserCollection();
-    await fetchCatalog();
+    await loadCollection();
+    await loadCatalog();
 }
 
-initializeHome();
+init();

@@ -1,3 +1,4 @@
+import { studioCard } from '../components/mediaCard.js';
 import { apiRequest } from '../services/api.js';
 import { getToken, redirectToLogin } from '../services/storage.js';
 import {
@@ -41,6 +42,7 @@ const FORM_FIELDS = [
 ];
 
 let editingMediaId = null;
+let studioItems = [];
 
 function toggleTypeFields(selectedType) {
     const isMovie = selectedType === 'movie';
@@ -81,81 +83,7 @@ function enterEditMode(media) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function createStudioCard(media) {
-    const card = document.createElement('article');
-    card.className = 'media-card';
-
-    const coverWrap = document.createElement('div');
-    coverWrap.className = 'media-cover-wrap';
-
-    if (media.file_url) {
-        const img = document.createElement('img');
-        img.className = 'media-cover';
-        img.src = media.file_url;
-        img.alt = media.title;
-        coverWrap.appendChild(img);
-    } else {
-        const placeholder = document.createElement('span');
-        placeholder.className = 'media-cover-placeholder';
-        placeholder.textContent = 'Tanpa Cover';
-        coverWrap.appendChild(placeholder);
-    }
-
-    const body = document.createElement('div');
-    body.className = 'media-body';
-
-    const eyebrow = document.createElement('div');
-    eyebrow.className = 'media-eyebrow';
-
-    const typeSpan = document.createElement('span');
-    typeSpan.textContent = `${media.type} | ${media.release_year}`;
-
-    const ratingSpan = document.createElement('span');
-    ratingSpan.textContent = `Rating ${media.rating}`;
-
-    eyebrow.append(typeSpan, ratingSpan);
-
-    const titleEl = document.createElement('h3');
-    titleEl.className = 'media-title';
-    titleEl.textContent = media.title;
-
-    const genreEl = document.createElement('p');
-    genreEl.className = 'media-genre';
-    genreEl.textContent = media.genre;
-
-    const actions = document.createElement('div');
-    actions.className = 'media-actions';
-
-    const editBtn = document.createElement('button');
-    editBtn.type = 'button';
-    editBtn.className = 'btn-secondary btn-sm';
-    editBtn.textContent = 'Edit';
-    editBtn.addEventListener('click', () => enterEditMode(media));
-
-    const deleteBtn = document.createElement('button');
-    deleteBtn.type = 'button';
-    deleteBtn.className = 'btn-danger btn-sm';
-    deleteBtn.textContent = 'Hapus';
-    deleteBtn.addEventListener('click', () => deleteStudioMedia(media.id, deleteBtn));
-
-    actions.append(editBtn, deleteBtn);
-
-    if (media.file_url) {
-        const fileLink = document.createElement('a');
-        fileLink.className = 'media-url-link';
-        fileLink.href = media.file_url;
-        fileLink.target = '_blank';
-        fileLink.rel = 'noopener noreferrer';
-        fileLink.textContent = 'Lihat URL';
-        actions.appendChild(fileLink);
-    }
-
-    body.append(eyebrow, titleEl, genreEl, actions);
-    card.append(coverWrap, body);
-    return card;
-}
-
-async function fetchStudioMedia() {
+async function loadStudioMedia() {
     setStatus(studioListStatus, 'Memuat konten Creator Studio...');
 
     try {
@@ -177,19 +105,13 @@ async function fetchStudioMedia() {
             return;
         }
 
-        const items = result.data?.data ?? [];
-        studioMediaGrid.replaceChildren();
-        studioCount.textContent = `${items.length} konten`;
-
-        if (items.length === 0) {
-            setStatus(studioListStatus, 'Belum ada konten yang dipublikasikan.');
-            return;
-        }
-
-        setStatus(studioListStatus, '');
-        const fragment = document.createDocumentFragment();
-        items.forEach((item) => fragment.appendChild(createStudioCard(item)));
-        studioMediaGrid.appendChild(fragment);
+        studioItems = result.data?.data ?? [];
+        studioCount.textContent = `${studioItems.length} konten`;
+        studioMediaGrid.innerHTML = studioItems.map(studioCard).join('');
+        setStatus(
+            studioListStatus,
+            studioItems.length ? '' : 'Belum ada konten yang dipublikasikan.',
+        );
     } catch {
         setStatus(studioListStatus, 'Gagal terhubung ke server API.', 'error');
     }
@@ -260,7 +182,7 @@ async function handleMediaSubmit(event) {
 
         resetFormMode();
         setStatus(studioFormStatus, successMessage, 'success');
-        await fetchStudioMedia();
+        await loadStudioMedia();
     } catch {
         setStatus(studioFormStatus, 'Gagal terhubung ke server API.', 'error');
     } finally {
@@ -303,7 +225,7 @@ async function deleteStudioMedia(mediaId, buttonEl) {
             resetFormMode();
         }
 
-        await fetchStudioMedia();
+        await loadStudioMedia();
     } catch {
         setStatus(studioListStatus, 'Gagal terhubung ke server API.', 'error');
     } finally {
@@ -318,8 +240,22 @@ cancelEditBtn.addEventListener('click', () => {
     setStatus(studioFormStatus, '');
 });
 mediaForm.addEventListener('submit', handleMediaSubmit);
+studioMediaGrid.addEventListener('click', handleStudioClick);
 
-async function initializeStudio() {
+function handleStudioClick(event) {
+    const button = event.target.closest('[data-action]');
+    if (!button) return;
+
+    const mediaId = Number(button.dataset.id);
+
+    if (button.dataset.action === 'edit') {
+        enterEditMode(studioItems.find((media) => media.id === mediaId));
+    } else {
+        deleteStudioMedia(mediaId, button);
+    }
+}
+
+async function init() {
     bindMobileDrawer();
     setStatus(guardStatus, 'Memverifikasi sesi dan hak akses...');
 
@@ -345,7 +281,7 @@ async function initializeStudio() {
 
     studioWorkspace.classList.remove('is-hidden');
     toggleTypeFields(typeSelect.value);
-    await fetchStudioMedia();
+    await loadStudioMedia();
 }
 
-initializeStudio();
+init();
