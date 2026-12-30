@@ -1,4 +1,3 @@
-import { studioCard } from '../components/mediaCard.js';
 import { apiRequest } from '../services/api.js';
 import { getToken, redirectToLogin } from '../services/storage.js';
 import {
@@ -9,6 +8,7 @@ import {
     setStatus,
     syncCurrentUser,
 } from '../utils/dom.js';
+import { escapeHtml } from '../utils/html.js';
 
 const guardStatus = document.querySelector('#guard-status');
 const forbiddenPanel = document.querySelector('#forbidden-panel');
@@ -42,7 +42,7 @@ const FORM_FIELDS = [
 ];
 
 let editingMediaId = null;
-let studioItems = [];
+let studioMediaList = [];
 
 function toggleTypeFields(selectedType) {
     const isMovie = selectedType === 'movie';
@@ -60,7 +60,7 @@ function resetFormMode() {
     cancelEditBtn.classList.add('is-hidden');
 }
 
-function enterEditMode(media) {
+function fillForm(media) {
     editingMediaId = media.id;
     clearFieldErrors(FORM_FIELDS);
     setStatus(studioFormStatus, '');
@@ -83,41 +83,77 @@ function enterEditMode(media) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-async function loadStudioMedia() {
+function renderStudioList(mediaList) {
+    studioMediaGrid.innerHTML = mediaList
+        .map((media) => {
+            const title = escapeHtml(media.title);
+            const genre = escapeHtml(media.genre);
+            const coverUrl = escapeHtml(media.file_url);
+            const typeAndYear = escapeHtml(`${media.type} | ${media.release_year}`);
+
+            const cover = media.file_url
+                ? `<img class="media-cover" src="${coverUrl}" alt="${title}">`
+                : `<span class="media-cover-placeholder">Tanpa Cover</span>`;
+            const coverLink = media.file_url
+                ? `<a class="media-url-link" href="${coverUrl}" target="_blank" rel="noopener noreferrer">Lihat URL</a>`
+                : '';
+
+            return `
+                <article class="media-card">
+                    <div class="media-cover-wrap">${cover}</div>
+                    <div class="media-body">
+                        <div class="media-eyebrow">
+                            <span>${typeAndYear}</span>
+                            <span>Rating ${escapeHtml(media.rating)}</span>
+                        </div>
+                        <h3 class="media-title">${title}</h3>
+                        <p class="media-genre">${genre}</p>
+                        <div class="media-actions">
+                            <button type="button" class="btn-secondary btn-sm" data-action="edit" data-id="${media.id}">Edit</button>
+                            <button type="button" class="btn-danger btn-sm" data-action="delete" data-id="${media.id}">Hapus</button>
+                            ${coverLink}
+                        </div>
+                    </div>
+                </article>`;
+        })
+        .join('');
+}
+
+async function fetchStudioMedia() {
     setStatus(studioListStatus, 'Memuat konten Creator Studio...');
 
     try {
-        const result = await apiRequest('/creator/media', { auth: true });
+        const response = await apiRequest('/creator/media', { auth: true });
 
-        if (result.status === 401) {
+        if (response.status === 401) {
             window.location.href = '/login.html';
             return;
         }
 
-        if (result.status === 403) {
+        if (response.status === 403) {
             studioWorkspace.classList.add('is-hidden');
             forbiddenPanel.classList.remove('is-hidden');
             return;
         }
 
-        if (!result.ok) {
+        if (!response.ok) {
             setStatus(studioListStatus, 'Gagal memuat konten Creator Studio.', 'error');
             return;
         }
 
-        studioItems = result.data?.data ?? [];
-        studioCount.textContent = `${studioItems.length} konten`;
-        studioMediaGrid.innerHTML = studioItems.map(studioCard).join('');
+        studioMediaList = response.data?.data ?? [];
+        studioCount.textContent = `${studioMediaList.length} konten`;
+        renderStudioList(studioMediaList);
         setStatus(
             studioListStatus,
-            studioItems.length ? '' : 'Belum ada konten yang dipublikasikan.',
+            studioMediaList.length ? '' : 'Belum ada konten yang dipublikasikan.',
         );
     } catch {
         setStatus(studioListStatus, 'Gagal terhubung ke server API.', 'error');
     }
 }
 
-async function handleMediaSubmit(event) {
+async function saveMedia(event) {
     event.preventDefault();
     clearFieldErrors(FORM_FIELDS);
     setStatus(studioFormStatus, editingMediaId ? 'Menyimpan perubahan...' : 'Mengunggah konten...');
@@ -145,18 +181,18 @@ async function handleMediaSubmit(event) {
     const endpoint = editingMediaId ? `/creator/media/${editingMediaId}` : '/creator/media';
 
     try {
-        const result = await apiRequest(endpoint, {
+        const response = await apiRequest(endpoint, {
             method: 'POST',
             auth: true,
             body: formData,
         });
 
-        if (result.status === 401) {
+        if (response.status === 401) {
             window.location.href = '/login.html';
             return;
         }
 
-        if (result.status === 403) {
+        if (response.status === 403) {
             setStatus(
                 studioFormStatus,
                 'Akses ditolak: hanya role creator yang diizinkan.',
@@ -165,14 +201,18 @@ async function handleMediaSubmit(event) {
             return;
         }
 
-        if (result.status === 422) {
+        if (response.status === 422) {
             setStatus(studioFormStatus, 'Periksa kembali input formulir.', 'error');
-            renderFieldErrors(result.data?.errors);
+            renderFieldErrors(response.data?.errors);
             return;
         }
 
-        if (!result.ok) {
-            setStatus(studioFormStatus, result.data?.message || 'Gagal menyimpan konten.', 'error');
+        if (!response.ok) {
+            setStatus(
+                studioFormStatus,
+                response.data?.message || 'Gagal menyimpan konten.',
+                'error',
+            );
             return;
         }
 
@@ -182,7 +222,7 @@ async function handleMediaSubmit(event) {
 
         resetFormMode();
         setStatus(studioFormStatus, successMessage, 'success');
-        await loadStudioMedia();
+        await fetchStudioMedia();
     } catch {
         setStatus(studioFormStatus, 'Gagal terhubung ke server API.', 'error');
     } finally {
@@ -190,24 +230,24 @@ async function handleMediaSubmit(event) {
     }
 }
 
-async function deleteStudioMedia(mediaId, buttonEl) {
+async function deleteMedia(mediaId, button) {
     if (!confirm('Yakin hapus konten ini?')) return;
 
-    buttonEl.disabled = true;
-    buttonEl.textContent = 'Menghapus...';
+    button.disabled = true;
+    button.textContent = 'Menghapus...';
 
     try {
-        const result = await apiRequest(`/creator/media/${mediaId}`, {
+        const response = await apiRequest(`/creator/media/${mediaId}`, {
             method: 'DELETE',
             auth: true,
         });
 
-        if (result.status === 401) {
+        if (response.status === 401) {
             window.location.href = '/login.html';
             return;
         }
 
-        if (result.status === 403) {
+        if (response.status === 403) {
             setStatus(
                 studioListStatus,
                 'Akses ditolak: Anda tidak berhak menghapus konten ini.',
@@ -216,8 +256,12 @@ async function deleteStudioMedia(mediaId, buttonEl) {
             return;
         }
 
-        if (!result.ok) {
-            setStatus(studioListStatus, result.data?.message || 'Gagal menghapus konten.', 'error');
+        if (!response.ok) {
+            setStatus(
+                studioListStatus,
+                response.data?.message || 'Gagal menghapus konten.',
+                'error',
+            );
             return;
         }
 
@@ -225,12 +269,12 @@ async function deleteStudioMedia(mediaId, buttonEl) {
             resetFormMode();
         }
 
-        await loadStudioMedia();
+        await fetchStudioMedia();
     } catch {
         setStatus(studioListStatus, 'Gagal terhubung ke server API.', 'error');
     } finally {
-        buttonEl.disabled = false;
-        buttonEl.textContent = 'Hapus';
+        button.disabled = false;
+        button.textContent = 'Hapus';
     }
 }
 
@@ -239,7 +283,7 @@ cancelEditBtn.addEventListener('click', () => {
     resetFormMode();
     setStatus(studioFormStatus, '');
 });
-mediaForm.addEventListener('submit', handleMediaSubmit);
+mediaForm.addEventListener('submit', saveMedia);
 studioMediaGrid.addEventListener('click', handleStudioClick);
 
 function handleStudioClick(event) {
@@ -249,9 +293,9 @@ function handleStudioClick(event) {
     const mediaId = Number(button.dataset.id);
 
     if (button.dataset.action === 'edit') {
-        enterEditMode(studioItems.find((media) => media.id === mediaId));
+        fillForm(studioMediaList.find((media) => media.id === mediaId));
     } else {
-        deleteStudioMedia(mediaId, button);
+        deleteMedia(mediaId, button);
     }
 }
 
@@ -281,7 +325,7 @@ async function init() {
 
     studioWorkspace.classList.remove('is-hidden');
     toggleTypeFields(typeSelect.value);
-    await loadStudioMedia();
+    await fetchStudioMedia();
 }
 
 init();

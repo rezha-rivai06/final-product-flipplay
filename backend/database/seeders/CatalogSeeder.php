@@ -25,7 +25,6 @@ class CatalogSeeder extends Seeder
             $this->importItem('movie', $item['id'], $creator);
         }
 
-        // Anime = serial bergenre animasi (16) berbahasa asli Jepang.
         foreach ($this->discover('tv', ['with_genres' => 16, 'with_original_language' => 'ja']) as $item) {
             $this->importItem('tv', $item['id'], $creator);
         }
