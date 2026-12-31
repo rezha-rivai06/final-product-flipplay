@@ -7,10 +7,11 @@ FlipPlay adalah aplikasi katalog film dan anime. Backend berupa REST API Laravel
 - PHP 8.3 atau lebih baru, dan Composer
 - MySQL
 - Node.js dan npm
+- Token TMDB (API Read Access Token) dari [themoviedb.org](https://www.themoviedb.org/settings/api)
 
 ## Instalasi dan menjalankan
 
-Buat database MySQL bernama `demo_modul4_flipplay`.
+Buat database MySQL bernama `final_product_flipplay`.
 
 ### Backend
 
@@ -25,7 +26,18 @@ php artisan storage:link
 php artisan serve
 ```
 
-Sesuaikan `DB_USERNAME` dan `DB_PASSWORD` di `.env` sebelum menjalankan migrasi. API berjalan di `http://127.0.0.1:8000/api`.
+Sebelum menjalankan `php artisan migrate --seed`, isi nilai berikut di `.env`:
+
+```
+DB_DATABASE=final_product_flipplay
+DB_USERNAME=root
+DB_PASSWORD=
+TMDB_TOKEN=
+CATALOG_CREATOR_EMAIL=
+CATALOG_CREATOR_PASSWORD=
+```
+
+Seeder mengambil film dan anime beserta posternya dari TMDB, sehingga memerlukan koneksi internet. API berjalan di `http://127.0.0.1:8000/api`.
 
 ### Frontend (terminal kedua)
 
@@ -38,11 +50,10 @@ npm run dev
 
 Buka `http://localhost:5173`.
 
-## Akun contoh (password: `password`)
+## Akun
 
-| Peran | Email |
-|---|---|
-| Creator | rezha@gmail.com |
+- **Creator:** dibuat otomatis oleh seeder dari `CATALOG_CREATOR_EMAIL` dan `CATALOG_CREATOR_PASSWORD` di `.env`.
+- **User:** daftar lewat halaman **Daftar**.
 
 ## Fitur dan cara penggunaan
 
@@ -60,3 +71,7 @@ Buka `http://localhost:5173`.
 - Dokumentasi endpoint: [API.md](API.md)
 - Postman Collection: folder [postman](postman/)
 - Test backend: `php artisan test` (di folder `backend`)
+
+## Sumber data
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
