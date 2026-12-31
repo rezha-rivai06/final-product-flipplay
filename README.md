@@ -42,9 +42,7 @@ Buka `http://localhost:5173`.
 
 | Peran | Email |
 |---|---|
-| User | alice@flipplay.test |
-| User | bob@flipplay.test |
-| Creator | creator@flipplay.test |
+| Creator | rezha@gmail.com |
 
 ## Fitur dan cara penggunaan
 
