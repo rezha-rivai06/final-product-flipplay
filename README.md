@@ -21,12 +21,9 @@ composer install
 cp .env.example .env        # Windows: copy .env.example .env
 php artisan key:generate
 php artisan jwt:secret
-php artisan migrate --seed
-php artisan storage:link
-php artisan serve
 ```
 
-Sebelum menjalankan `php artisan migrate --seed`, isi nilai berikut di `.env`:
+Isi nilai berikut di `.env`:
 
 ```
 DB_DATABASE=final_product_flipplay
@@ -35,6 +32,14 @@ DB_PASSWORD=
 TMDB_TOKEN=
 CATALOG_CREATOR_EMAIL=
 CATALOG_CREATOR_PASSWORD=
+```
+
+Lalu jalankan:
+
+```bash
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve
 ```
 
 Seeder mengambil film dan anime beserta posternya dari TMDB, sehingga memerlukan koneksi internet. API berjalan di `http://127.0.0.1:8000/api`.
@@ -52,7 +57,7 @@ Buka `http://localhost:5173`.
 
 ## Akun
 
-- **Creator:** dibuat otomatis oleh seeder dari `CATALOG_CREATOR_EMAIL` dan `CATALOG_CREATOR_PASSWORD` di `.env`.
+- **Creator:** dibuat oleh seeder dari `CATALOG_CREATOR_EMAIL` dan `CATALOG_CREATOR_PASSWORD`.
 - **User:** daftar lewat halaman **Daftar**.
 
 ## Fitur dan cara penggunaan
@@ -60,11 +65,32 @@ Buka `http://localhost:5173`.
 | Fitur | Cara menggunakan |
 |---|---|
 | Daftar akun | Klik **Daftar**, lalu isi formulir |
-| Login dan logout | Klik **Masuk** atau **Logout** di navbar |
+| Login dan logout | Klik **Masuk** atau **Logout** |
 | Lihat katalog | Buka Beranda |
 | Cari media | Ketik kata kunci di kolom pencarian |
-| Daftar Saya | Login, lalu klik **+ Daftar Saya** atau **Hapus dari Daftar** |
-| Creator Studio | Login sebagai creator untuk menambah, mengubah, dan menghapus media beserta cover |
+| Daftar Saya | Klik **+ Daftar Saya** atau **Hapus dari Daftar** |
+| Creator Studio | Login sebagai creator untuk menambah, mengubah, dan menghapus media |
+| Usulan Media | Login, buka **Usulan**, isi judul, jenis, dan alasan, lalu **Kirim Usulan** |
+| Batalkan usulan | Klik **Batalkan** pada usulan milik sendiri |
+
+## Aturan Usulan Media
+
+- Judul wajib diisi (maksimal 100 karakter) dan alasan wajib diisi (maksimal 200 karakter).
+- Jenis: `anime`, `K-drama`, `manga`, `manhwa`, `novel`, atau `light novel`.
+- Judul yang sudah ada di katalog ditolak, tanpa membedakan huruf besar/kecil.
+- Maksimal 3 usulan per pengguna. Membatalkan usulan mengembalikan kuota.
+
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| GET | `/api/media-proposals` | Daftar usulan dan sisa kuota |
+| POST | `/api/media-proposals` | Kirim usulan |
+| DELETE | `/api/media-proposals/{id}` | Batalkan usulan |
+
+## Kendala dan keterbatasan
+
+- Creator Studio baru menampilkan 10 media pertama.
+- Usulan belum bisa diubah dan belum ada persetujuan admin (di luar cakupan soal).
+- Frontend harus berjalan di port 5173 atau 5500 karena pengaturan CORS.
 
 ## Pengujian API
 
