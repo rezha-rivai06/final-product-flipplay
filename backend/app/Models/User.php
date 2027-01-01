@@ -41,6 +41,11 @@ class User extends Authenticatable implements JWTSubject
         return $this->belongsToMany(Media::class)->withTimestamps();
     }
 
+    public function mediaProposals(): HasMany
+    {
+        return $this->hasMany(MediaProposal::class);
+    }
+
     public function createdMedia(): HasMany
     {
         return $this->hasMany(Media::class, 'user_id');

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CreatorStudioController;
 use App\Http\Controllers\Api\MediaController;
+use App\Http\Controllers\Api\MediaProposalController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,6 +26,10 @@ Route::middleware('auth:api')->group(function () {
     Route::get('users/{user}/collection', [UserController::class, 'show']);
     Route::post('users/{user}/collection', [UserController::class, 'addToCollection']);
     Route::delete('users/{user}/collection/{media}', [UserController::class, 'removeFromCollection']);
+
+    Route::get('media-proposals', [MediaProposalController::class, 'index']);
+    Route::post('media-proposals', [MediaProposalController::class, 'store']);
+    Route::delete('media-proposals/{mediaProposal}', [MediaProposalController::class, 'destroy']);
 
     Route::middleware('role:creator')->prefix('creator')->group(function () {
         Route::apiResource('media', CreatorStudioController::class)->parameters([

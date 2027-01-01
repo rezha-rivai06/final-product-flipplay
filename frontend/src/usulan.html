@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Usulan Media — FlipPlay</title>
+        <link rel="stylesheet" href="./styles/main.css" />
+    </head>
+    <body>
+        <div id="mobile-menu" class="mobile-menu">
+            <div class="mobile-menu-header">
+                <a href="/index.html" class="brand-logo">Flip<span>Play</span></a>
+                <button id="close-menu-btn" type="button" class="btn-secondary btn-sm">
+                    Tutup
+                </button>
+            </div>
+            <ul id="mobile-nav-links" class="mobile-nav-list"></ul>
+            <div id="mobile-nav-auth" class="mobile-nav-auth"></div>
+        </div>
+
+        <header class="navbar">
+            <div class="container navbar-inner">
+                <div class="nav-left">
+                    <button
+                        id="hamburger-btn"
+                        type="button"
+                        class="hamburger-btn"
+                        aria-label="Buka menu"
+                    >
+                        Menu
+                    </button>
+                    <a href="/index.html" class="brand-logo">Flip<span>Play</span></a>
+                    <nav aria-label="Navigasi utama">
+                        <ul id="nav-links" class="nav-menu"></ul>
+                    </nav>
+                </div>
+                <div id="nav-auth" class="nav-auth"></div>
+            </div>
+        </header>
+
+        <main class="container main-content">
+            <h1 class="page-title">Usulan Media</h1>
+            <p id="quota-info" class="page-subtitle"></p>
+
+            <div class="creator-layout">
+                <div class="panel">
+                    <div id="form-status" class="status-box" aria-live="polite"></div>
+                    <form id="proposal-form" novalidate>
+                    <div class="field">
+                        <label for="title">Judul</label>
+                        <input id="title" name="title" type="text" />
+                        <p id="error-title" class="field-error" aria-live="polite"></p>
+                    </div>
+                    <div class="field">
+                        <label for="media_type">Jenis Media</label>
+                        <select id="media_type" name="media_type">
+                            <option value="anime">anime</option>
+                            <option value="K-drama">K-drama</option>
+                            <option value="manga">manga</option>
+                            <option value="manhwa">manhwa</option>
+                            <option value="novel">novel</option>
+                            <option value="light novel">light novel</option>
+                        </select>
+                        <p id="error-media_type" class="field-error" aria-live="polite"></p>
+                    </div>
+                    <div class="field">
+                        <label for="reason">Alasan</label>
+                        <input id="reason" name="reason" type="text" />
+                        <p id="error-reason" class="field-error" aria-live="polite"></p>
+                    </div>
+                        <button id="submit-btn" type="submit" class="btn-primary btn-full">
+                            Kirim Usulan
+                        </button>
+                    </form>
+                </div>
+
+                <div>
+                    <div id="list-status" class="status-box" aria-live="polite"></div>
+                    <div id="proposal-list" class="media-grid"></div>
+                </div>
+            </div>
+        </main>
+
+        <script type="module" src="./pages/usulan.js"></script>
+    </body>
+</html>

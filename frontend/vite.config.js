@@ -15,6 +15,7 @@ export default defineConfig({
                 login: resolve(__dirname, 'src/login.html'),
                 register: resolve(__dirname, 'src/register.html'),
                 creator: resolve(__dirname, 'src/creator.html'),
+                usulan: resolve(__dirname, 'src/usulan.html'),
             },
         },
     },

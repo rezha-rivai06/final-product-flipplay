@@ -278,6 +278,15 @@ function renderMyList(savedMovies) {
     setStatus(collectionStatus, savedMovies.length ? '' : 'Daftar koleksi Anda masih kosong.');
 }
 
+function renderProposalLink() {
+    if (!currentUser) return;
+
+    ['#nav-auth', '#mobile-nav-auth'].forEach((selector) => {
+        const link = `<a href="/usulan.html" class="btn-secondary">Usulan</a>`;
+        document.querySelector(selector).insertAdjacentHTML('afterbegin', link);
+    });
+}
+
 function renderCreatorLink() {
     if (currentUser?.role !== 'creator') return;
 
@@ -357,6 +366,7 @@ async function init() {
     currentUser = await syncCurrentUser();
     renderNavbar(currentUser, 'home');
     renderCreatorLink();
+    renderProposalLink();
 
     await fetchMyList();
     await fetchCatalog();

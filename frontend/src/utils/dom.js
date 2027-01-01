@@ -86,6 +86,10 @@ export function renderNavbar(user, activePage = 'home') {
         });
     }
 
+    if (user) {
+        navItems.push({ key: 'proposal', label: 'Usulan', href: '/usulan.html' });
+    }
+
     if (user?.role === 'creator') {
         navItems.push({ key: 'creator', label: 'Creator Studio', href: '/creator.html' });
     }
